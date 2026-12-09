@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f2b5b">
+<meta name="robots" content="noindex, nofollow">
+<meta name="format-detection" content="telephone=no">
+<title>Direção de Oração da Semana — Padre Gabriel | Manto da Imaculada</title>
+<style>
+  :root {
+    --navy: #0f2b5b;
+    --blue: #1d4e9e;
+    --sky: #eaf1fb;
+    --gold: #e5a91a;
+    --gold-dark: #8e6203;
+    --cream: #fff4d2;
+    --bg: #faf8f4;
+    --surface: #ffffff;
+    --ink: #14213d;
+    --muted: #4a5b78;
+    --border: #dfe6f1;
+    --success-bg: #deefe6;
+    --success-ink: #124c32;
+    --radius: 22px;
+    --shadow: 0 8px 28px rgba(15, 43, 91, 0.08);
+    --font-size: 18px;
+  }
+  body[data-dawn="true"] {
+    --bg: #eee5d5;
+    --surface: #f7edda;
+    --sky: #e7decb;
+    --cream: #f5e3af;
+    --border: #cabfae;
+    --muted: #4d473d;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: var(--font-size);
+    line-height: 1.55;
+    min-height: 100dvh;
+    -webkit-font-smoothing: antialiased;
+    overflow-wrap: break-word;
+  }
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; color: var(--navy); line-height: 1.24; }
+
+  /* Topo em px fixos: não cresce nem quebra quando a letra vai para 26px */
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(250, 248, 244, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  body[data-dawn="true"] .topbar { background: rgba(238, 229, 213, 0.96); }
+  .topbar-inner {
+    max-width: 560px; margin: 0 auto;
+    padding: 8px 12px; padding-top: calc(8px + env(safe-area-inset-top));
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .brand { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+  .brand img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); flex-shrink: 0; }
+  .brand-text { font-size: 15px; line-height: 1.2; font-weight: 700; color: var(--navy); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .brand-sub { display: block; font-size: 13px; font-weight: 500; color: var(--muted); overflow: hidden; text-overflow: ellipsis; }
+  .tools { display: flex; gap: 6px; flex-shrink: 0; }
+  .tool-btn {
+    border: 1px solid #c4d1e6; background: var(--surface); color: var(--navy);
+    border-radius: 12px; min-height: 44px; min-width: 44px; padding: 4px 8px;
+    font-size: 16px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  }
+  .tool-btn[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .tool-btn:disabled { opacity: 0.4; cursor: default; }
+  .tool-label { display: none; font-size: 14px; }
+  @media (min-width: 375px) { .tool-label { display: inline; } }
+
+  .wrap { max-width: 560px; margin: 0 auto; padding: 12px 16px calc(48px + env(safe-area-inset-bottom)); }
+
+  /* Progresso em 4 blocos */
+  .progress { margin-bottom: 12px; }
+  .progress-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; margin-bottom: 6px; }
+  .back-btn {
+    min-height: 44px; padding: 0 10px 0 4px; border: none; background: transparent;
+    color: var(--blue); font-size: 16px; font-weight: 800; cursor: pointer; border-radius: 10px; white-space: nowrap;
+  }
+  .back-btn.invisible { visibility: hidden; }
+  .progress-label { font-size: 14px; font-weight: 700; color: var(--blue); text-align: right; line-height: 1.25; }
+  .segments { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .seg { height: 8px; background: var(--border); border-radius: 999px; overflow: hidden; }
+  .seg > span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--blue), var(--gold)); border-radius: 999px; transition: width 0.35s ease; }
+  .seg-names { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 4px; font-size: 11px; font-weight: 700; color: var(--muted); text-align: center; line-height: 1.2; }
+  .seg-names .on { color: var(--navy); }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px 18px; }
+  @media (min-width: 600px) { .card { padding: 28px 26px; } }
+  .fade-in { animation: fadeIn 0.28s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .fade-in, .seg > span { animation: none; transition: none; } }
+
+  .badge { display: inline-block; background: var(--cream); color: #6b4700; font-size: 0.78em; font-weight: 750; padding: 5px 12px; border-radius: 999px; margin-bottom: 12px; }
+  .intro-mini { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .intro-mini img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); flex-shrink: 0; }
+  .intro-mini p { font-size: 0.88em; color: var(--muted); line-height: 1.4; }
+  .q-title { font-size: 1.32em; margin-bottom: 8px; }
+  .q-hint { color: var(--muted); font-size: 0.9em; margin-bottom: 16px; }
+
+  .options { display: grid; gap: 10px; }
+  .options.grid2 { grid-template-columns: 1fr 1fr; }
+  .opt {
+    display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+    padding: 14px; min-height: 62px; background: var(--surface);
+    border: 2px solid var(--border); border-radius: 16px; font: inherit; color: var(--ink); cursor: pointer;
+    transition: border-color 0.16s ease, background-color 0.16s ease;
+  }
+  .opt:hover { border-color: var(--blue); }
+  .opt.selected { border-color: var(--navy); background: var(--sky); }
+  .options.grid2 .opt { flex-direction: column; justify-content: center; text-align: center; min-height: 96px; padding: 14px 8px; gap: 4px; }
+  .options.grid2 .opt-text { flex: 0 0 auto; }
+  .opt-icon { width: 40px; height: 40px; border-radius: 12px; background: var(--cream); display: inline-flex; align-items: center; justify-content: center; font-size: 1.15em; flex-shrink: 0; }
+  .opt-text { min-width: 0; flex: 1; }
+  .opt-label { font-weight: 700; display: block; line-height: 1.28; }
+  .opt-desc { display: block; font-size: 0.84em; color: var(--muted); margin-top: 2px; }
+  .opt-check {
+    width: 28px; height: 28px; border: 2px solid #96a7c2; border-radius: 8px; flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center; color: #fff; font-weight: 900; font-size: 16px;
+  }
+  .opt.selected .opt-check { background: var(--navy); border-color: var(--navy); }
+  .scale-num { width: 44px; height: 44px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; flex-shrink: 0; color: #fff; }
+  .scale-1 { background: #8a9bbd; } .scale-2 { background: #5c78b0; } .scale-3 { background: #1d4e9e; }
+  .scale-4 { background: #b98309; } .scale-5 { background: #e5a91a; color: #162642; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+    min-height: 56px; padding: 14px 18px; border-radius: 16px; border: 1px solid transparent;
+    font: inherit; font-weight: 750; text-decoration: none; cursor: pointer; text-align: center;
+  }
+  .btn:disabled { opacity: 0.45; cursor: default; box-shadow: none; }
+  .btn-primary { background: var(--gold); color: #162642; box-shadow: 0 3px 0 #b88208; }
+  .btn-cta { background: linear-gradient(180deg, #1d7a46 0%, #145c34 100%); color: #fff; box-shadow: 0 4px 16px rgba(20, 92, 52, 0.28); min-height: 62px; }
+  .btn-secondary { background: var(--sky); color: var(--navy); border-color: #c4d5ee; }
+  .btn-ghost { background: transparent; color: var(--muted); min-height: 48px; font-size: 0.88em; }
+  .step-cta { margin-top: 16px; }
+
+  /* Telas de acolhimento do Padre Gabriel */
+  .inter { text-align: center; }
+  .inter-photo { width: 112px; height: 112px; margin: 2px auto 14px; border-radius: 50%; padding: 4px; background: linear-gradient(135deg, var(--gold), var(--blue)); }
+  .inter-photo img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+  .inter-kicker { font-size: 0.78em; font-weight: 800; color: var(--gold-dark); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+  .inter-body { text-align: left; margin-top: 12px; }
+  .inter-body p { margin-bottom: 12px; }
+  .inter-sign { font-family: Georgia, serif; font-style: italic; color: var(--navy); text-align: right; margin-top: 4px; }
+
+  .field { margin-bottom: 16px; }
+  .field label { display: block; font-weight: 700; font-size: 0.92em; margin-bottom: 6px; color: var(--navy); }
+  .field input, .field textarea {
+    width: 100%; min-height: 54px; padding: 12px 14px; border-radius: 14px;
+    border: 1.5px solid #96a7c2; background: var(--surface); color: var(--ink); font: inherit;
+  }
+  .field textarea { min-height: 92px; resize: vertical; }
+  .field small { display: block; margin-top: 5px; font-size: 0.8em; color: var(--muted); }
+
+  /* Montagem do plano */
+  .loading { text-align: center; }
+  .ring { width: 120px; height: 120px; margin: 6px auto 16px; position: relative; }
+  .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .ring-pct { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: Georgia, serif; font-weight: 700; font-size: 26px; color: var(--navy); }
+  .load-list { list-style: none; text-align: left; display: grid; gap: 10px; margin-top: 16px; font-size: 0.92em; }
+  .load-list li { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; background: var(--sky); color: var(--navy); opacity: 0.45; transition: opacity 0.3s ease; }
+  .load-list li.done { opacity: 1; font-weight: 700; }
+  .load-list .tick { flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--blue); display: inline-flex; align-items: center; justify-content: center; font-size: 14px; color: transparent; }
+  .load-list li.done .tick { background: var(--blue); color: #fff; }
+
+  /* Resultado */
+  .result { display: grid; gap: 18px; }
+  .plan-grid { display: grid; gap: 10px; margin: 14px 0; }
+  .plan-item { background: var(--sky); border-radius: 14px; padding: 11px 14px; }
+  .plan-item .k { display: block; font-size: 0.74em; font-weight: 800; color: var(--blue); text-transform: uppercase; letter-spacing: 0.03em; }
+  .plan-item .v { display: block; font-weight: 750; color: var(--navy); line-height: 1.35; }
+  .curve-box { background: linear-gradient(180deg, #fffdf7 0%, #fff6df 100%); border: 1px solid #ead08a; border-radius: 16px; padding: 12px 10px 10px; }
+  body[data-dawn="true"] .curve-box { background: #f3e6c6; }
+  .curve-title { font-size: 14px; font-weight: 800; color: var(--gold-dark); text-transform: uppercase; letter-spacing: 0.04em; margin: 0 4px 6px; }
+  .curve-box svg { width: 100%; height: auto; display: block; }
+  .curve-labels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; font-size: 13px; line-height: 1.25; text-align: center; color: var(--muted); margin-top: 4px; }
+  .curve-labels b { display: block; font-size: 14px; color: var(--navy); }
+  .chips-title { font-weight: 750; color: var(--navy); font-size: 0.92em; margin: 14px 0 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { background: var(--cream); color: #6b4700; border-radius: 999px; padding: 6px 12px; font-size: 0.84em; font-weight: 700; }
+
+  .priest-note { display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 16px; background: var(--sky); margin-bottom: 14px; }
+  .priest-note img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); flex-shrink: 0; }
+  .priest-note p { font-size: 0.88em; color: var(--navy); line-height: 1.4; }
+  .prayer-box { background: linear-gradient(180deg, #fffdf7 0%, #fff6df 100%); border: 2px solid #e6c36a; border-radius: 18px; padding: 20px 18px; margin: 16px 0; }
+  body[data-dawn="true"] .prayer-box { background: #f5e9cb; border-color: #c9a752; }
+  .prayer-kicker { font-size: 0.78em; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 8px; }
+  .prayer-body { font-family: Georgia, "Times New Roman", serif; font-size: 1.03em; color: #1a2438; line-height: 1.66; white-space: pre-line; }
+  .prayer-jac { margin-top: 14px; padding-top: 12px; border-top: 1px dashed #d4b25c; font-style: italic; font-weight: 700; color: var(--navy); font-size: 0.94em; }
+  .copy-ok { margin-top: 10px; padding: 10px 14px; border-radius: 12px; background: var(--success-bg); color: var(--success-ink); font-size: 0.86em; font-weight: 700; text-align: center; }
+
+  .offer-card { background: linear-gradient(180deg, #0f2b5b 0%, #0a1e42 100%); color: #f4f7fc; border-radius: var(--radius); padding: 24px 20px; box-shadow: 0 14px 36px rgba(10, 30, 66, 0.25); }
+  .offer-card h2 { color: #fff; font-size: 1.34em; }
+  .offer-tag { display: inline-block; background: rgba(229, 169, 26, 0.22); border: 1px solid rgba(229, 169, 26, 0.65); color: #ffe292; font-size: 0.78em; font-weight: 750; padding: 5px 12px; border-radius: 999px; margin-bottom: 12px; }
+  .offer-lead { color: #d9e4f5; font-size: 0.95em; margin: 10px 0 18px; }
+  .offer-list { list-style: none; display: grid; gap: 11px; margin-bottom: 22px; }
+  .offer-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.93em; color: #f0f5fc; }
+  .check-mark { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: rgba(229, 169, 26, 0.25); color: #ffd970; font-weight: 800; flex-shrink: 0; margin-top: 2px; }
+  .price-box { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 16px; padding: 16px; text-align: center; margin-bottom: 18px; }
+  .price-old { font-size: 0.84em; color: #b7c8e6; text-decoration: line-through; }
+  .price-now { font-family: Georgia, serif; font-size: 2em; font-weight: 700; color: #ffe292; line-height: 1.15; margin: 4px 0; }
+  .price-note { font-size: 0.8em; color: #d5e2f7; }
+  .guarantee { margin-top: 14px; text-align: center; font-size: 0.8em; color: #c8d7f0; }
+
+  .footer-note { text-align: center; font-size: 0.78em; color: var(--muted); margin-top: 26px; line-height: 1.5; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img id="topAvatar" alt="Padre Gabriel">
+        <div class="brand-text">Padre Gabriel<span class="brand-sub" id="topSub"></span></div>
+      </div>
+      <div class="tools">
+        <button type="button" class="tool-btn" id="btnFontDown" aria-label="Diminuir letra">A−</button>
+        <button type="button" class="tool-btn" id="btnFontUp" aria-label="Aumentar letra">A+</button>
+        <button type="button" class="tool-btn" id="btnDawn" aria-pressed="false" aria-label="Modo Madrugada (tela suave)" title="Modo Madrugada">🌙<span class="tool-label"> Noite</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="progress" id="progress">
+      <div class="progress-row">
+        <button type="button" class="back-btn" id="btnBack">← Voltar</button>
+        <span class="progress-label" id="progressLabel"></span>
+      </div>
+      <div class="segments" id="segments"></div>
+      <div class="seg-names" id="segNames"></div>
+    </div>
+    <div id="stage" aria-live="polite"></div>
+    <p class="footer-note">Conteúdo devocional e espiritual 100% digital. Não substitui acompanhamento médico ou profissional.</p>
+  </main>
+
+<script>
+// ============================================================================
+// BLOCO DE CONFIGURAÇÃO SEMANAL — TROQUE SÓ ESTE BLOCO PARA REUTILIZAR
+// Tipos de etapa: single (1 toque avança), multi (marca várias + Continuar),
+// interstitial (mensagem do Padre), form (nome/família/intenção), loading, result.
+// Tokens aceitos nos textos: {nome} {familiaTxt} {intencaoClause} {hoje} {dia5} {fim}
+// e, para cada etapa com opções, {<id>Txt} (campo txt das opções marcadas) e
+// {<id>Label} (rótulo das opções). Ex.: {horarioTxt}, {obstaculosTxt}.
+// A etapa de id "area" escolhe o perfil (oração + oferta) e vai como quiz_area.
+// ============================================================================
+const QUIZ_CONFIG = {
+  // Checkout da Cakto (UTMs da URL do quiz são repassadas + quiz_area)
+  checkoutUrl: "https://pay.cakto.com.br/ogjkgsq_1438529",
+  // Opcional: URL de webhook/planilha para receber as respostas (POST JSON)
+  webhookUrl: "",
+
+  topSubtitle: "Direção de Oração da Semana",
+  badge: "Pós-Festa da Imaculada Conceição · 09/12",
+  introLine: "O Padre Gabriel preparou uma direção de oração para a sua semana. Toque na opção que combina com você.",
+  blocks: ["Seu Perfil", "Seu Coração", "Sua Rotina", "Seu Plano"],
+  journeyDays: 9, // a data de conclusão é calculada a partir do dia em que a pessoa faz o quiz
+
+  steps: [
+    { id: "idade", type: "single", block: 0, intro: true, layout: "grid2",
+      title: "Qual é a sua faixa de idade?",
+      options: [
+        { value: "30-44", label: "30 a 44 anos" },
+        { value: "45-54", label: "45 a 54 anos" },
+        { value: "55-64", label: "55 a 64 anos" },
+        { value: "65+", label: "65 anos ou mais" }
+      ] },
+    { id: "motivos", type: "multi", block: 0,
+      title: "O que trouxe seu coração aqui hoje?",
+      hint: "Pode marcar mais de uma opção.",
+      options: [
+        { value: "familia", icon: "🏠", label: "Proteger minha família e filhos", txt: "proteger sua família" },
+        { value: "trabalho", icon: "🔑", label: "Abrir portas no trabalho e finanças", txt: "ver portas se abrirem no trabalho" },
+        { value: "paz", icon: "🕊️", label: "Acalmar ansiedade e dormir em paz", txt: "voltar a dormir em paz" },
+        { value: "casa", icon: "🛡️", label: "Blindar minha casa contra inveja e peso", txt: "livrar sua casa da inveja" },
+        { value: "deus", icon: "🙏", label: "Me aproximar mais de Deus e de Maria", txt: "ficar mais perto de Deus e de Maria" }
+      ] },
+    { id: "acolhida", type: "interstitial", block: 0,
+      kicker: "Uma palavra do Padre Gabriel",
+      title: "Você está no lugar certo",
+      body: [
+        "Que bom ter você aqui. Você me contou que deseja {motivosTxt}. Nada disso é pequeno aos olhos de Nossa Senhora.",
+        "Ontem entregamos nosso coração a Nossa Senhora da Imaculada Conceição. Agora vamos montar a sua direção de oração personalizada, com calma, uma resposta de cada vez."
+      ],
+      cta: "Continuar →" },
+    { id: "area", type: "single", block: 1,
+      title: "Dentre tudo o que você vive hoje, o que pesa MAIS no seu coração?",
+      hint: "Escolha só uma. Ela vai guiar a sua oração de hoje.",
+      options: [
+        { value: "familia", icon: "🏠", label: "Família, filhos ou paz no lar", txt: "Família e paz no lar" },
+        { value: "provisao", icon: "🔑", label: "Dívidas, trabalho e portas fechadas", txt: "Trabalho, sustento e portas abertas" },
+        { value: "mente", icon: "🕊️", label: "Ansiedade, cansaço e noites sem paz", txt: "Paz interior e descanso" },
+        { value: "protecao", icon: "🛡️", label: "Proteção contra inveja, brigas e peso na casa", txt: "Proteção do lar" }
+      ] },
+    { id: "tempo", type: "single", block: 1,
+      title: "Há quanto tempo você carrega esse peso?",
+      options: [
+        { value: "dias", icon: "🌱", label: "Últimos dias ou semanas", txt: "há poucos dias ou semanas" },
+        { value: "meses", icon: "⏳", label: "Vários meses", txt: "há vários meses" },
+        { value: "ano", icon: "⛰️", label: "Mais de um ano", txt: "há mais de um ano" },
+        { value: "ciclo", icon: "🔄", label: "Melhora um pouco e sempre volta", txt: "melhora um pouco e sempre volta" }
+      ] },
+    { id: "paz", type: "single", block: 1, layout: "scale",
+      title: "De 1 a 5, como está a paz dentro do seu coração nesta semana?",
+      options: [
+        { value: "1", label: "Muito aflita" },
+        { value: "2", label: "Preocupada" },
+        { value: "3", label: "Oscilando" },
+        { value: "4", label: "Buscando firmeza" },
+        { value: "5", label: "Em paz, quero fortalecer" }
+      ] },
+    { id: "horario", type: "single", block: 1,
+      title: "Em qual horário esse aperto costuma bater mais forte?",
+      options: [
+        { value: "manha", icon: "🌅", label: "Logo ao acordar", txt: "logo ao acordar" },
+        { value: "dia", icon: "☀️", label: "No meio do dia", txt: "no meio do dia" },
+        { value: "tarde", icon: "🌇", label: "Ao entardecer", txt: "ao entardecer" },
+        { value: "madrugada", icon: "🌙", label: "Na madrugada, sem sono", txt: "na madrugada, quando o sono some" }
+      ] },
+    { id: "obstaculos", type: "multi", block: 2,
+      title: "Quando você tenta rezar sozinha, o que mais atrapalha?",
+      hint: "Pode marcar mais de uma opção.",
+      options: [
+        { value: "mente", icon: "💭", label: "A mente não desliga", txt: "a mente não desliga" },
+        { value: "sequencia", icon: "📅", label: "Começo e acabo perdendo a sequência", txt: "a sequência se perde no meio da semana" },
+        { value: "cansaco", icon: "😮‍💨", label: "O cansaço do dia me derruba", txt: "o cansaço do dia pesa" },
+        { value: "oque", icon: "📖", label: "Não sei exatamente o que rezar", txt: "nem sempre você sabe o que rezar" },
+        { value: "guia", icon: "🧭", label: "Quero um guia passo a passo", txt: "você quer um guia passo a passo" }
+      ] },
+    { id: "porque9", type: "interstitial", block: 2,
+      kicker: "Uma palavra do Padre Gabriel",
+      title: "Por que 9 dias seguidos?",
+      body: [
+        "Orações soltas aliviam na hora, mas costumam se perder na correria da semana.",
+        "Por isso a Igreja guarda há séculos o costume da novena: 9 dias seguidos, rezando um pouco a cada dia, pela mesma intenção.",
+        "Começando hoje, logo depois da festa da Imaculada Conceição (08/12), você conclui seus 9 dias em {fim}, nas vésperas do Natal, com o coração mais firme."
+      ],
+      cta: "Montar minha rotina →" },
+    { id: "tempo_dia", type: "single", block: 2,
+      title: "Quanto tempo por dia você consegue separar com calma?",
+      options: [
+        { value: "3", icon: "⏱️", label: "3 minutos por dia", txt: "3 minutos" },
+        { value: "5", icon: "⏱️", label: "5 minutos por dia", txt: "5 minutos" },
+        { value: "10", icon: "⏱️", label: "10 minutos por dia", txt: "10 minutos" }
+      ] },
+    { id: "melhor_horario", type: "single", block: 2,
+      title: "Qual é o melhor momento do seu dia para a oração?",
+      options: [
+        { value: "acordar", icon: "🌅", label: "Ao acordar", txt: "ao acordar" },
+        { value: "almoco", icon: "🍽️", label: "Na hora do almoço", txt: "na hora do almoço" },
+        { value: "dormir", icon: "🛏️", label: "Antes de dormir", txt: "antes de dormir" },
+        { value: "madrugada", icon: "🌙", label: "Na madrugada", txt: "na madrugada" }
+      ] },
+    { id: "desejos", type: "multi", block: 3,
+      title: "O que você mais deseja sentir no seu lar até {fim}, antes do Natal?",
+      hint: "Pode marcar mais de uma opção.",
+      options: [
+        { value: "leve", icon: "🏡", label: "Casa mais leve e em paz" },
+        { value: "noites", icon: "🌙", label: "Noites mais tranquilas" },
+        { value: "forca", icon: "💪", label: "Força e clareza para vencer as lutas" },
+        { value: "fe", icon: "✝️", label: "Fé firme todos os dias" },
+        { value: "filhos", icon: "👨‍👩‍👧", label: "Proteção sobre os filhos e a família" }
+      ] },
+    { id: "personalizacao", type: "form", block: 3,
+      title: "Para quem vamos pedir o Manto da Imaculada?",
+      hint: "Os nomes vão aparecer dentro da sua oração agora mesmo.",
+      cta: "Montar meu plano →" },
+    { id: "montagem", type: "loading", block: 3,
+      title: "Montando seu plano sob o Manto...",
+      items: [
+        "Ajustando sua rotina de {tempo_diaTxt} por dia",
+        "Encaixando sua oração {melhor_horarioTxt}",
+        "Personalizando os 9 dias para {nome}",
+        "Preparando sua oração de hoje"
+      ] },
+    { id: "resultado", type: "result", block: 3 }
+  ],
+
+  // Um perfil por opção da etapa "area"
+  profiles: {
+    familia: {
+      badge: "Direção da Semana · Proteção da Família",
+      headline: "Coloque sua família debaixo do Manto da Imaculada",
+      priestQuote: "“{nome}, Maria guardou a Sagrada Família nas horas mais difíceis. Hoje começamos a cercar a sua casa com a paz d'Ela.”",
+      diagnosis: "Pelas suas respostas, o que mais pesa no seu coração hoje é a sua família, e esse aperto aparece mais {horarioTxt}. Ontem rezamos juntos a Nossa Senhora da Imaculada Conceição. O passo mais importante agora é não deixar essa graça esfriar: transformar um momento de oração em 9 dias seguidos de entrega do seu lar.",
+      prayer: "Ó Maria, Mãe Imaculada, neste dia eu, {nome}, entro debaixo do Vosso manto azul e trago diante de Vós {familiaTxt}{intencaoClause}.\n\nVós que esmagastes a cabeça da serpente, afastai do meu lar toda discórdia, frieza, medo e palavra que fere. Guardai os passos de todos os que amo, onde quer que estejam hoje.\n\nEnvolvei nossa casa com a mesma paz de Nazaré e sustentai meu coração para que eu nunca desista de rezar pelos meus. Amém.",
+      offerBridge: "{nome}, esta oração acalma o coração hoje. Para firmar essa entrega até {fim}, preparei a Jornada de 9 Dias no celular, com os nomes da sua família escritos dentro de cada oração. Como você me contou que {obstaculosTxt}, cada dia já vem pronto, passo a passo, e cabe nos {tempo_diaTxt} que você separou."
+    },
+    provisao: {
+      badge: "Direção da Semana · Portas Abertas e Provisão",
+      headline: "Entregue suas portas fechadas à Imaculada Conceição",
+      priestQuote: "“{nome}, em Caná, Maria percebeu que o vinho havia acabado antes de todo mundo. Ela conhece o sustento que falta na sua casa.”",
+      diagnosis: "O peso financeiro e as portas travadas desgastam a fé, principalmente {horarioTxt}. Depois da solenidade da Imaculada Conceição de ontem (08/12), estes 9 dias são um tempo para renovar a confiança, pedir sabedoria nas decisões e consagrar o trabalho e o sustento do seu lar.",
+      prayer: "Ó Virgem Imaculada, Mãe da Divina Providência, eu, {nome}, deposito em Vossas mãos todas as preocupações com o sustento, o trabalho e as portas que hoje parecem fechadas{intencaoClause}.\n\nAssim como intercedestes nas bodas de Caná quando faltava o necessário, olhai com ternura para a mesa da minha família. Dai-me clareza nas decisões, coragem no trabalho e livramento de todo desespero.\n\nSob o Vosso manto, entrego minhas contas e confio no tempo perfeito de Deus. Amém.",
+      offerBridge: "{nome}, a oração de hoje já abre esse caminho. Para sustentar a confiança até {fim}, preparei a Jornada de 9 Dias do Manto da Imaculada no celular. Como você me contou que {obstaculosTxt}, cada dia já vem pronto, personalizado com a sua intenção, e cabe nos {tempo_diaTxt} que você separou."
+    },
+    mente: {
+      badge: "Direção da Semana · Paz Interior e Descanso",
+      headline: "Troque o aperto no peito pela paz do Manto de Maria",
+      priestQuote: "“{nome}, ninguém precisa carregar o mundo sozinha. Hoje Nossa Senhora te chama para descansar o coração no colo de Mãe.”",
+      diagnosis: "Quando a mente não desliga, especialmente {horarioTxt}, até rezar parece cansativo. Por isso, depois da festa da Imaculada Conceição de ontem, você não precisa de orações longas e difíceis: precisa de um refúgio calmo, curto e guiado, por 9 dias seguidos.",
+      prayer: "Ó Maria Imaculada, Refúgio dos aflitos, eu, {nome}, trago hoje o meu cansaço, os meus pensamentos acelerados e cada aperto que tem tirado a minha paz{intencaoClause}.\n\nCobri a minha mente com o Vosso silêncio sereno. Quando o medo bater no meu peito, lembrai-me de que não estou só e de que Deus já está cuidando do que eu não consigo resolver hoje.\n\nDai-me um coração tranquilo durante o dia e um sono reparador nesta noite. Amém.",
+      offerBridge: "{nome}, para que essa calma não dure só alguns minutos, preparei a Jornada de 9 Dias sob o Manto da Imaculada, com Modo Madrugada (tela suave para rezar à noite) e letras grandes. Como você me contou que {obstaculosTxt}, cada dia é curto, guiado e traz seu nome e sua intenção dentro da oração."
+    },
+    protecao: {
+      badge: "Direção da Semana · Proteção do Lar",
+      headline: "Coloque sua casa sob o Manto que esmaga a serpente",
+      priestQuote: "“{nome}, na festa da Imaculada celebramos a Mãe que pisa a cabeça do mal. É hora de trazer leveza de volta para a sua casa.”",
+      diagnosis: "A sensação de casa pesada, brigas sem motivo ou inveja cansa a família inteira, ainda mais {horarioTxt}. Ontem foi 8 de dezembro, a solenidade da Imaculada Conceição. Os próximos 9 dias são uma chance de cercar o seu lar de oração, um dia de cada vez.",
+      prayer: "Ó Virgem Imaculada, escolhida por Deus para esmagar a cabeça da serpente, eu, {nome}, consagro hoje cada porta, janela e cômodo da minha casa ao Vosso Manto protetor, junto com {familiaTxt}{intencaoClause}.\n\nAfastai deste lar toda inveja, maledicência e peso que tenta roubar nossa paz. Onde houver confusão, derramai harmonia; onde houver medo, derramai a presença viva de Jesus.\n\nNenhuma força contrária prevaleça sobre esta casa que hoje entregamos a Vós. Amém.",
+      offerBridge: "{nome}, proteger o lar pede constância. Como você me contou que {obstaculosTxt}, montei a Jornada de 9 Dias completa no celular, sem precisar instalar nada, já personalizada com o seu nome e o da sua família, para você rezar até {fim}."
+    }
+  },
+
+  plan: {
+    title: "Seu Plano Espiritual sob o Manto",
+    headline: "{nome}, sua jornada de 9 dias está pronta",
+    items: [
+      { k: "Foco principal", v: "{areaTxt}" },
+      { k: "Seu coração hoje", v: "{pazValue} · {pazLabel}" },
+      { k: "Rotina", v: "{tempo_diaTxt} por dia, {melhor_horarioTxt}" },
+      { k: "Caminhada", v: "Início hoje ({hoje}) → conclusão em {fim}, antes do Natal" }
+    ],
+    curveTitle: "Sua caminhada de 9 dias",
+    curveLabels: [["Dia 1", "Hoje · {hoje}"], ["Dia 5", "Firmeza · {dia5}"], ["Dia 9", "Consagração · {fim}"]],
+    wishesTitle: "O que vamos pedir juntos até {fim}:"
+  },
+
+  offer: {
+    tag: "Liberação Especial Pós-08/12 · 100% Digital",
+    title: "App da Jornada de 9 Dias: Manto da Imaculada Conceição",
+    bullets: [
+      "9 dias completos guiados pelo Padre Gabriel (Leitura, Meditação, Oração e Jaculatória)",
+      "Personalização automática: o seu nome e o da sua família aparecem dentro das 9 orações",
+      "Caderno Digital de Intenções para registrar pedidos e marcar graças alcançadas",
+      "4 Orações Extras: Consagração da Casa, Oração da Madrugada, Pelos Filhos e Ladainha",
+      "Modo Madrugada (tela suave para rezar à noite) e botão A+ para aumentar a letra"
+    ],
+    oldPrice: "De R$ 67,00 por apenas", // preço "de" (âncora, mantida por ordem do Lord); vazio esconde a linha
+    price: "R$ 27,00",
+    priceNote: "Pagamento único · Cartão ou Pix · Acesso imediato no celular",
+    ctaText: "Quero iniciar meus 9 dias sob o Manto →",
+    guarantee: "🔒 Compra segura pela Cakto · Acesso imediato após a confirmação · Garantia de 7 dias"
+  }
+};
+
+const PADRE_PHOTO = "data:image/jpeg;base64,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";
+
+// ============================================================================
+// MOTOR DO QUIZ (não precisa mexer para reutilizar)
+// ============================================================================
+const STEPS = QUIZ_CONFIG.steps;
+const PREFS_KEY = "manto_imaculada_prefs";
+const $ = (id) => document.getElementById(id);
+let prefs = {};
+try { prefs = JSON.parse(localStorage.getItem(PREFS_KEY)) || {}; } catch (_) {}
+
+const state = {
+  idx: 0,
+  answers: {},
+  name: "",
+  familia: "",
+  intention: "",
+  fontSize: prefs.fontSize || 18,
+  dawn: Boolean(prefs.dawn),
+  busy: false,
+  timers: []
+};
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+function img(cls) { const i = el("img", cls); i.src = PADRE_PHOTO; i.alt = "Padre Gabriel"; return i; }
+
+function addDays(n) { const d = new Date(); d.setDate(d.getDate() + n); return d; }
+function ddmm(d) { return String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0"); }
+function joinPt(list) {
+  if (list.length <= 1) return list[0] || "";
+  return list.slice(0, -1).join(", ") + " e " + list[list.length - 1];
+}
+
+function tokens() {
+  const t = {
+    nome: state.name,
+    familiaTxt: state.familia || "toda a minha família",
+    intencaoClause: state.intention ? `, de modo especial esta intenção que trago no peito: “${state.intention}”` : "",
+    hoje: ddmm(addDays(0)),
+    dia5: ddmm(addDays(4)),
+    fim: ddmm(addDays(QUIZ_CONFIG.journeyDays - 1))
+  };
+  STEPS.forEach((s) => {
+    if (!s.options) return;
+    const a = state.answers[s.id];
+    if (a === undefined) return;
+    const vals = Array.isArray(a) ? a : [a];
+    const opts = vals.map((v) => s.options.find((o) => o.value === v)).filter(Boolean);
+    t[s.id + "Txt"] = joinPt(opts.map((o) => o.txt || o.label.toLowerCase()));
+    t[s.id + "Label"] = joinPt(opts.map((o) => o.label));
+    t[s.id + "Value"] = vals.join(",");
+  });
+  return t;
+}
+function fill(text) {
+  const t = tokens();
+  return String(text).replace(/\{(\w+)\}/g, (_, k) => (t[k] !== undefined ? t[k] : ""));
+}
+
+// ---------- preferências de leitura ----------
+function savePrefs() {
+  try { localStorage.setItem(PREFS_KEY, JSON.stringify({ fontSize: state.fontSize, dawn: state.dawn })); } catch (_) {}
+}
+function setFontSize(size) {
+  state.fontSize = Math.max(16, Math.min(26, size));
+  document.documentElement.style.setProperty("--font-size", state.fontSize + "px");
+  $("btnFontDown").disabled = state.fontSize <= 16;
+  $("btnFontUp").disabled = state.fontSize >= 26;
+  savePrefs();
+}
+function applyDawn() {
+  document.body.setAttribute("data-dawn", state.dawn ? "true" : "false");
+  $("btnDawn").setAttribute("aria-pressed", state.dawn ? "true" : "false");
+}
+
+// ---------- navegação ----------
+function clearTimers() { state.timers.forEach(clearTimeout); state.timers = []; }
+function later(fn, ms) { state.timers.push(setTimeout(fn, ms)); }
+
+function goTo(idx, mode) {
+  clearTimers();
+  state.idx = Math.max(0, Math.min(STEPS.length - 1, idx));
+  state.busy = false;
+  if (mode === "push") history.pushState({ quizIdx: state.idx }, "");
+  else if (mode === "replace") history.replaceState({ quizIdx: state.idx }, "");
+  render();
+  window.scrollTo({ top: 0, behavior: "auto" });
+}
+function next() { goTo(state.idx + 1, "push"); }
+
+window.addEventListener("popstate", (e) => {
+  let i = e.state && typeof e.state.quizIdx === "number" ? e.state.quizIdx : 0;
+  if (STEPS[i] && STEPS[i].type === "loading") i -= 1; // nunca volta para a montagem
+  goTo(i);
+});
+
+function renderProgress() {
+  const s = STEPS[state.idx];
+  const show = s.type !== "result";
+  $("progress").classList.toggle("hidden", !show);
+  if (!show) return;
+  $("btnBack").classList.toggle("invisible", state.idx === 0 || s.type === "loading");
+  const blockName = QUIZ_CONFIG.blocks[s.block] || "";
+  $("progressLabel").textContent = `${blockName} · Etapa ${state.idx + 1} de ${STEPS.length}`;
+  const segs = $("segments");
+  const names = $("segNames");
+  segs.innerHTML = "";
+  names.innerHTML = "";
+  QUIZ_CONFIG.blocks.forEach((name, b) => {
+    const inBlock = STEPS.map((st, i) => ({ st, i })).filter((x) => x.st.block === b);
+    const done = inBlock.filter((x) => x.i <= state.idx).length;
+    const seg = el("div", "seg");
+    const fillBar = el("span");
+    fillBar.style.width = (inBlock.length ? Math.round((done / inBlock.length) * 100) : 0) + "%";
+    seg.appendChild(fillBar);
+    segs.appendChild(seg);
+    names.appendChild(el("span", b === s.block ? "on" : "", name));
+  });
+}
+
+function render() {
+  renderProgress();
+  const s = STEPS[state.idx];
+  const stage = $("stage");
+  stage.innerHTML = "";
+  const view = ({ single: viewChoice, multi: viewChoice, interstitial: viewInterstitial, form: viewForm, loading: viewLoading, result: viewResult })[s.type];
+  stage.appendChild(view(s));
+}
+
+// ---------- etapas com opções ----------
+function viewChoice(s) {
+  const card = el("section", "card fade-in");
+  if (s.intro) {
+    card.appendChild(el("span", "badge", QUIZ_CONFIG.badge));
+    const mini = el("div", "intro-mini");
+    mini.appendChild(img());
+    mini.appendChild(el("p", "", QUIZ_CONFIG.introLine));
+    card.appendChild(mini);
+  }
+  card.appendChild(el(s.intro ? "h1" : "h2", "q-title", fill(s.title)));
+  if (s.hint) card.appendChild(el("p", "q-hint", fill(s.hint)));
+  const box = el("div", "options" + (s.layout === "grid2" ? " grid2" : ""));
+  const isMulti = s.type === "multi";
+  const current = state.answers[s.id];
+  const selected = new Set(isMulti ? (Array.isArray(current) ? current : []) : current !== undefined ? [current] : []);
+
+  let cta;
+  if (isMulti) {
+    cta = el("button", "btn btn-primary step-cta", s.cta || "Continuar →");
+    cta.type = "button";
+    cta.disabled = selected.size === 0;
+    cta.addEventListener("click", () => {
+      if (state.busy || !selected.size) return;
+      state.busy = true;
+      state.answers[s.id] = s.options.filter((o) => selected.has(o.value)).map((o) => o.value);
+      next();
+    });
+  }
+
+  s.options.forEach((o) => {
+    const b = el("button", "opt" + (selected.has(o.value) ? " selected" : ""));
+    b.type = "button";
+    if (isMulti) b.setAttribute("aria-pressed", selected.has(o.value) ? "true" : "false");
+    if (s.layout === "scale") b.appendChild(el("span", "scale-num scale-" + o.value, o.value));
+    else if (o.icon) b.appendChild(el("span", "opt-icon", o.icon));
+    const txt = el("span", "opt-text");
+    txt.appendChild(el("span", "opt-label", o.label));
+    if (o.desc) txt.appendChild(el("span", "opt-desc", o.desc));
+    b.appendChild(txt);
+    if (isMulti) b.appendChild(el("span", "opt-check", "✓"));
+    b.addEventListener("click", () => {
+      if (isMulti) {
+        if (selected.has(o.value)) selected.delete(o.value); else selected.add(o.value);
+        const on = selected.has(o.value);
+        b.classList.toggle("selected", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        cta.disabled = selected.size === 0;
+        return;
+      }
+      // Trava toque duplo: só o primeiro toque conta
+      if (state.busy) return;
+      state.busy = true;
+      state.answers[s.id] = o.value;
+      b.classList.add("selected");
+      later(next, 180);
+    });
+    box.appendChild(b);
+  });
+  card.appendChild(box);
+  if (cta) card.appendChild(cta);
+  return card;
+}
+
+// ---------- mensagens do Padre Gabriel ----------
+function viewInterstitial(s) {
+  const card = el("section", "card inter fade-in");
+  const ph = el("div", "inter-photo");
+  ph.appendChild(img());
+  card.appendChild(ph);
+  if (s.kicker) card.appendChild(el("div", "inter-kicker", s.kicker));
+  card.appendChild(el("h2", "q-title", fill(s.title)));
+  const body = el("div", "inter-body");
+  s.body.forEach((p) => body.appendChild(el("p", "", fill(p))));
+  body.appendChild(el("p", "inter-sign", "— Padre Gabriel"));
+  card.appendChild(body);
+  const b = el("button", "btn btn-primary step-cta", s.cta || "Continuar →");
+  b.type = "button";
+  b.addEventListener("click", () => { if (state.busy) return; state.busy = true; next(); });
+  card.appendChild(b);
+  return card;
+}
+
+// ---------- personalização ----------
+function field(id, label, tag, attrs, help) {
+  const f = el("div", "field");
+  const l = el("label", "", label);
+  l.htmlFor = id;
+  const i = el(tag);
+  i.id = id;
+  Object.entries(attrs).forEach(([k, v]) => { if (v === true) i.setAttribute(k, ""); else i.setAttribute(k, v); });
+  f.appendChild(l);
+  f.appendChild(i);
+  if (help) f.appendChild(el("small", "", help));
+  return f;
+}
+function viewForm(s) {
+  const card = el("section", "card fade-in");
+  card.appendChild(el("h2", "q-title", fill(s.title)));
+  card.appendChild(el("p", "q-hint", fill(s.hint)));
+  const form = el("form");
+  form.noValidate = false;
+  form.appendChild(field("fNome", "Seu primeiro nome", "input", { type: "text", maxlength: "40", autocomplete: "given-name", placeholder: "Ex.: Maria", required: true }));
+  form.appendChild(field("fFamilia", "Nomes da família ou dos filhos (opcional)", "input", { type: "text", maxlength: "120", placeholder: "Ex.: meu marido José e meus filhos Lucas e Ana" }));
+  form.appendChild(field("fIntencao", "Sua principal intenção (opcional)", "textarea", { maxlength: "180", placeholder: "Ex.: pela paz na minha casa" }, "Fica salvo só no seu celular, para montar a sua oração."));
+  const b = el("button", "btn btn-primary", s.cta || "Continuar →");
+  b.type = "submit";
+  form.appendChild(b);
+  card.appendChild(form);
+
+  const saved = (k) => { try { return localStorage.getItem(k) || ""; } catch (_) { return ""; } };
+  form.querySelector("#fNome").value = state.name || saved("imaculada_nome");
+  form.querySelector("#fFamilia").value = state.familia || saved("imaculada_familia");
+  form.querySelector("#fIntencao").value = state.intention || saved("imaculada_intencao");
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (state.busy) return;
+    const nome = form.querySelector("#fNome").value.trim();
+    if (!nome) { form.querySelector("#fNome").focus(); return; }
+    state.busy = true;
+    state.name = nome;
+    state.familia = form.querySelector("#fFamilia").value.trim();
+    state.intention = form.querySelector("#fIntencao").value.trim();
+    try {
+      localStorage.setItem("imaculada_nome", state.name);
+      localStorage.setItem("imaculada_familia", state.familia);
+      localStorage.setItem("imaculada_intencao", state.intention);
+    } catch (_) {}
+    sendWebhook();
+    next();
+  });
+  return card;
+}
+
+function sendWebhook() {
+  if (!QUIZ_CONFIG.webhookUrl) return;
+  try {
+    fetch(QUIZ_CONFIG.webhookUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ timestamp: new Date().toISOString(), answers: state.answers, hasIntention: Boolean(state.intention) })
+    }).catch(() => {});
+  } catch (_) {}
+}
+
+// ---------- montagem animada (~2,8 s) ----------
+function viewLoading(s) {
+  const card = el("section", "card loading fade-in");
+  const ring = el("div", "ring");
+  ring.innerHTML = '<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="#dfe6f1" stroke-width="10"/><circle id="ringArc" cx="60" cy="60" r="52" fill="none" stroke="#e5a91a" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg>';
+  const pct = el("div", "ring-pct", "0%");
+  ring.appendChild(pct);
+  card.appendChild(ring);
+  card.appendChild(el("h2", "q-title", fill(s.title)));
+  const list = el("ul", "load-list");
+  const lis = s.items.map((t) => {
+    const li = el("li");
+    li.appendChild(el("span", "tick", "✓"));
+    li.appendChild(el("span", "", fill(t)));
+    list.appendChild(li);
+    return li;
+  });
+  card.appendChild(list);
+
+  const total = 2800;
+  const start = performance.now();
+  const tick = () => {
+    if (STEPS[state.idx] !== s) return;
+    const p = Math.min(1, (performance.now() - start) / total);
+    pct.textContent = Math.round(p * 100) + "%";
+    const arc = document.getElementById("ringArc");
+    if (arc) arc.setAttribute("stroke-dashoffset", String(326.7 * (1 - p)));
+    if (p < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+  lis.forEach((li, i) => later(() => li.classList.add("done"), 450 + i * 600));
+  later(() => goTo(state.idx + 1, "replace"), total + 250);
+  return card;
+}
+
+// ---------- resultado ----------
+function buildCheckoutUrl() {
+  try {
+    const u = new URL(QUIZ_CONFIG.checkoutUrl);
+    new URLSearchParams(window.location.search).forEach((v, k) => u.searchParams.set(k, v));
+    // Não sobrescreve utm_content (a Utmify tira o anúncio dele); usa parâmetro próprio
+    if (state.answers.area) u.searchParams.set("quiz_area", state.answers.area);
+    return u.toString();
+  } catch (_) {
+    return QUIZ_CONFIG.checkoutUrl;
+  }
+}
+
+function viewResult() {
+  const wrap = el("div", "result fade-in");
+  const profile = QUIZ_CONFIG.profiles[state.answers.area] || Object.values(QUIZ_CONFIG.profiles)[0];
+  const P = QUIZ_CONFIG.plan;
+
+  // 1) Plano
+  const plan = el("article", "card");
+  plan.appendChild(el("span", "badge", P.title));
+  plan.appendChild(el("h1", "q-title", fill(P.headline)));
+  const grid = el("div", "plan-grid");
+  P.items.forEach((it) => {
+    const d = el("div", "plan-item");
+    d.appendChild(el("span", "k", it.k));
+    d.appendChild(el("span", "v", fill(it.v)));
+    grid.appendChild(d);
+  });
+  plan.appendChild(grid);
+  const curve = el("div", "curve-box");
+  curve.appendChild(el("div", "curve-title", P.curveTitle));
+  curve.insertAdjacentHTML("beforeend",
+    '<svg viewBox="0 0 300 130" role="img" aria-label="Caminhada do Dia 1 ao Dia 9">' +
+    '<defs><linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#1d4e9e"/><stop offset="1" stop-color="#e5a91a"/></linearGradient>' +
+    '<linearGradient id="cf" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e5a91a" stop-opacity=".28"/><stop offset="1" stop-color="#e5a91a" stop-opacity="0"/></linearGradient></defs>' +
+    '<path d="M20,108 C70,106 110,86 150,68 S240,30 280,20 L280,124 L20,124 Z" fill="url(#cf)"/>' +
+    '<path d="M20,108 C70,106 110,86 150,68 S240,30 280,20" fill="none" stroke="url(#cg)" stroke-width="5" stroke-linecap="round"/>' +
+    '<circle cx="20" cy="108" r="8" fill="#fff" stroke="#1d4e9e" stroke-width="4"/>' +
+    '<circle cx="150" cy="68" r="8" fill="#fff" stroke="#9c7a2c" stroke-width="4"/>' +
+    '<circle cx="280" cy="20" r="9" fill="#e5a91a" stroke="#fff" stroke-width="3"/>' +
+    '</svg>');
+  const labels = el("div", "curve-labels");
+  P.curveLabels.forEach(([a, b]) => { const d = el("div"); d.appendChild(el("b", "", fill(a))); d.appendChild(el("span", "", fill(b))); labels.appendChild(d); });
+  curve.appendChild(labels);
+  plan.appendChild(curve);
+  const desejos = STEPS.find((x) => x.id === "desejos");
+  if (desejos && Array.isArray(state.answers.desejos) && state.answers.desejos.length) {
+    plan.appendChild(el("div", "chips-title", fill(P.wishesTitle)));
+    const chips = el("div", "chips");
+    state.answers.desejos.forEach((v) => { const o = desejos.options.find((x) => x.value === v); if (o) chips.appendChild(el("span", "chip", o.label)); });
+    plan.appendChild(chips);
+  }
+  wrap.appendChild(plan);
+
+  // 2) Oração de hoje (entrega gratuita)
+  const pr = el("article", "card");
+  pr.appendChild(el("span", "badge", profile.badge));
+  pr.appendChild(el("h2", "q-title", fill(profile.headline)));
+  const note = el("div", "priest-note");
+  note.appendChild(img());
+  note.appendChild(el("p", "", fill(profile.priestQuote)));
+  pr.appendChild(note);
+  pr.appendChild(el("p", "", fill(profile.diagnosis)));
+  const box = el("div", "prayer-box");
+  box.appendChild(el("div", "prayer-kicker", "Sua Oração Personalizada de Hoje"));
+  const prayerText = fill(profile.prayer);
+  box.appendChild(el("div", "prayer-body", prayerText));
+  const jac = "“Ó Maria concebida sem pecado, rogai por nós que recorremos a vós.” (3x)";
+  box.appendChild(el("div", "prayer-jac", jac));
+  pr.appendChild(box);
+  const copyBtn = el("button", "btn btn-secondary", "📋 Copiar esta oração para o WhatsApp");
+  copyBtn.type = "button";
+  const ok = el("div", "copy-ok hidden", "Oração copiada! Agora é só colar no WhatsApp ou nas suas notas.");
+  copyBtn.addEventListener("click", async () => {
+    const txt = prayerText + "\n\n" + jac;
+    try { await navigator.clipboard.writeText(txt); }
+    catch (_) {
+      const ta = el("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (__) {}
+      document.body.removeChild(ta);
+    }
+    ok.classList.remove("hidden");
+  });
+  pr.appendChild(copyBtn);
+  pr.appendChild(ok);
+  wrap.appendChild(pr);
+
+  // 3) Oferta
+  const O = QUIZ_CONFIG.offer;
+  const offer = el("article", "offer-card");
+  offer.id = "offerCard";
+  offer.appendChild(el("span", "offer-tag", O.tag));
+  offer.appendChild(el("h2", "", O.title));
+  offer.appendChild(el("p", "offer-lead", fill(profile.offerBridge)));
+  const ul = el("ul", "offer-list");
+  O.bullets.forEach((t) => { const li = el("li"); li.appendChild(el("span", "check-mark", "✓")); li.appendChild(el("span", "", t)); ul.appendChild(li); });
+  offer.appendChild(ul);
+  const price = el("div", "price-box");
+  if (O.oldPrice) price.appendChild(el("div", "price-old", O.oldPrice));
+  price.appendChild(el("div", "price-now", O.price));
+  price.appendChild(el("div", "price-note", O.priceNote));
+  offer.appendChild(price);
+  const a = el("a", "btn btn-cta", O.ctaText);
+  a.id = "btnCheckout";
+  a.href = buildCheckoutUrl();
+  a.rel = "noopener";
+  offer.appendChild(a);
+  offer.appendChild(el("p", "guarantee", O.guarantee));
+  wrap.appendChild(offer);
+
+  const again = el("button", "btn btn-ghost", "↻ Refazer a direção com outra intenção");
+  again.type = "button";
+  again.addEventListener("click", () => { state.answers = {}; goTo(0, "push"); });
+  wrap.appendChild(again);
+  return wrap;
+}
+
+// ---------- início: abre direto na Etapa 1 ----------
+$("topAvatar").src = PADRE_PHOTO;
+$("topSub").textContent = QUIZ_CONFIG.topSubtitle;
+$("btnFontUp").addEventListener("click", () => setFontSize(state.fontSize + 2));
+$("btnFontDown").addEventListener("click", () => setFontSize(state.fontSize - 2));
+$("btnDawn").addEventListener("click", () => { state.dawn = !state.dawn; applyDawn(); savePrefs(); });
+$("btnBack").addEventListener("click", () => { if (state.idx > 0) history.back(); });
+setFontSize(state.fontSize);
+applyDawn();
+goTo(0, "replace");
+</script>
+</body>
+</html>
