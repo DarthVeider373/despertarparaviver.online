@@ -216,6 +216,8 @@
   .hidden { display: none !important; }
 
   /* ---- Trilha de fundo (versão de teste) ---- */
+  .music-credit { text-align: center; font-size: 11px; line-height: 1.4; color: var(--muted); opacity: .75; margin: 4px 0 0; }
+  .music-credit a { color: inherit; }
   .sound-btn { font-size: 15px; padding: 4px 10px; border-radius: 999px; }
   .sound-btn[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
   @media (max-width: 429px) { #btnDawn .tool-label { display: none; } }
@@ -248,6 +250,7 @@
     </div>
     <div id="stage" aria-live="polite"></div>
     <p class="footer-note">Conteúdo devocional e espiritual 100% digital. Não substitui acompanhamento médico ou profissional.</p>
+    <p class="music-credit">Música: “Silent Night” — Kevin MacLeod (incompetech.com), licença <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>. Adaptada em loop para este quiz.</p>
   </main>
 
 <script>
@@ -936,19 +939,20 @@ $("btnBack").addEventListener("click", () => { if (state.idx > 0) history.back()
 $("stage").addEventListener("click", (e) => { if (performance.now() < (state.lockUntil || 0)) { e.stopPropagation(); e.preventDefault(); } }, true);
 setFontSize(state.fontSize);
 applyDawn();
-// ---------- Trilha de fundo (versão de teste) ----------
+// ---------- Trilha natalina de fundo (versão de teste v2) ----------
 (function () {
-  const SRC = "./trilha-divina-quiz.mp3";
-  const VOL_BASE = 0.18, VOL_PEAK = 0.28, FADE_IN = 2, FADE_STEP = 1.5;
-  const KEY = "novena_natal_som";
+  const SRC = "./trilha-natalina-religiosa-quiz.mp3";
+  const VOL_BASE = 0.18, VOL_PEAK = 0.28, FADE_IN = 1.5, FADE_STEP = 1.5;
+  const KEY = "novena_natal_audio_v2";
   const btn = $("btnSound");
   let userMuted = false;
   try { userMuted = localStorage.getItem(KEY) === "off"; } catch (_) {}
-  let audio = null, ctx = null, gain = null, started = false, playing = false, resumeOnShow = false;
+  let audio = null, ctx = null, gain = null, playing = false, pending = false, resumeOnShow = false;
   let target = VOL_BASE, fallbackRaf = 0, fallbackVol = 0;
 
+  const audible = () => playing && (!ctx || ctx.state === "running");
   function ui() {
-    const on = playing && !userMuted;
+    const on = audible() && !userMuted;
     btn.setAttribute("aria-pressed", on ? "true" : "false");
     btn.textContent = on ? "🔊 Som" : (userMuted ? "🔇 Sem som" : "🔈 Som");
     btn.setAttribute("aria-label", on ? "Silenciar a música" : "Ligar a música");
@@ -956,7 +960,7 @@ applyDawn();
   function setup() {
     if (audio) return;
     audio = new Audio();
-    audio.preload = "none";
+    audio.preload = "auto";
     audio.loop = true;
     audio.setAttribute("playsinline", "");
     audio.src = SRC;
@@ -968,9 +972,11 @@ applyDawn();
         gain = ctx.createGain();
         gain.gain.value = 0;
         ctx.createMediaElementSource(audio).connect(gain).connect(ctx.destination);
+        ctx.onstatechange = ui;
       }
     } catch (_) { ctx = null; gain = null; }
     if (!gain) audio.volume = 0;
+    try { audio.load(); } catch (_) {}
   }
   function rampTo(v, secs) {
     if (gain && ctx) {
@@ -991,17 +997,27 @@ applyDawn();
     };
     fallbackRaf = requestAnimationFrame(tick);
   }
-  function play(fadeSecs) {
-    setup();
-    started = true;
-    if (ctx && ctx.state === "suspended") ctx.resume().catch(() => {});
+  function zero() {
     if (gain) { gain.gain.cancelScheduledValues(ctx.currentTime); gain.gain.setValueAtTime(0, ctx.currentTime); }
     else { fallbackVol = 0; try { audio.volume = 0; } catch (_) {} }
+  }
+  // Tenta tocar; se já toca mas o contexto estava travado, só destrava e faz o fade.
+  function play(fadeSecs) {
+    setup();
+    if (userMuted) return;
+    const fadeUp = () => { playing = true; rampTo(target, fadeSecs); ui(); };
+    if (ctx && ctx.state !== "running") {
+      ctx.resume().then(() => { if (playing) { zero(); fadeUp(); } else ui(); }).catch(() => {});
+    }
+    if (playing) { ui(); return; }
+    if (pending) return;
+    pending = true;
+    zero();
     let p;
     try { p = audio.play(); } catch (_) { p = null; }
-    const ok = () => { playing = true; rampTo(target, fadeSecs); ui(); };
-    if (p && typeof p.then === "function") p.then(ok).catch(() => { playing = false; ui(); });
-    else ok();
+    const done = () => { pending = false; fadeUp(); };
+    const fail = () => { pending = false; playing = false; ui(); };
+    if (p && typeof p.then === "function") p.then(done).catch(fail); else done();
   }
   function pause(fadeSecs) {
     playing = false;
@@ -1010,18 +1026,22 @@ applyDawn();
     rampTo(0, fadeSecs);
     setTimeout(() => { if (!playing) { try { audio.pause(); } catch (_) {} } }, fadeSecs * 1000 + 60);
   }
-  // 1º toque em qualquer lugar (menos no próprio botão de som)
-  function firstGesture(e) {
+
+  // 1) Tenta sair tocando assim que a página abre (onde o navegador permitir)
+  play(FADE_IN);
+
+  // 2) Onde o celular bloquear: o 1º toque/clique/tecla em QUALQUER lugar libera na hora
+  const EVTS = ["pointerdown", "touchstart", "touchend", "pointerup", "click", "keydown"];
+  function unlock(e) {
     if (e.target && e.target.closest && e.target.closest("#btnSound")) return;
-    document.removeEventListener("click", firstGesture, true);
-    document.removeEventListener("touchend", firstGesture, true);
-    if (!started && !userMuted) play(FADE_IN);
+    if (userMuted || document.hidden) return;
+    if (audible()) { EVTS.forEach((t) => document.removeEventListener(t, unlock, true)); return; }
+    play(FADE_IN);
   }
-  document.addEventListener("click", firstGesture, true);
-  document.addEventListener("touchend", firstGesture, true);
+  EVTS.forEach((t) => document.addEventListener(t, unlock, { capture: true, passive: true }));
 
   btn.addEventListener("click", () => {
-    if (playing) {
+    if (audible()) {
       userMuted = true;
       try { localStorage.setItem(KEY, "off"); } catch (_) {}
       pause(0.4);
@@ -1035,7 +1055,7 @@ applyDawn();
   // Crescendo: 0.18 nas perguntas, 0.28 na montagem da oração e na revelação/oferta
   window.__trilhaStep = (type) => {
     target = (type === "loading" || type === "result") ? VOL_PEAK : VOL_BASE;
-    if (playing && !userMuted) rampTo(target, FADE_STEP);
+    if (audible() && !userMuted) rampTo(target, FADE_STEP);
   };
 
   // Aba oculta: pausa; ao voltar, retoma suave só se estava tocando
@@ -1045,7 +1065,7 @@ applyDawn();
   window.addEventListener("pagehide", hide);
   window.addEventListener("pageshow", () => { if (!document.hidden) show(); });
 
-  window.__trilha = { get playing() { return playing; }, get userMuted() { return userMuted; }, get target() { return target; },
+  window.__trilha = { get playing() { return audible(); }, get userMuted() { return userMuted; }, get target() { return target; },
     level: () => (gain ? gain.gain.value : fallbackVol), get webaudio() { return !!gain; } };
   ui();
 })();
