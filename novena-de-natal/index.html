@@ -213,6 +213,13 @@
 
   .footer-note { text-align: center; font-size: 0.78em; color: var(--muted); margin-top: 26px; line-height: 1.5; }
   .hidden { display: none !important; }
+
+  /* ---- Trilha de fundo (versão de teste) ---- */
+  .music-credit { text-align: center; font-size: 11px; line-height: 1.4; color: var(--muted); opacity: .75; margin: 4px 0 0; }
+  .music-credit a { color: inherit; }
+  .sound-btn { font-size: 15px; padding: 4px 10px; border-radius: 999px; }
+  .sound-btn[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+  @media (max-width: 429px) { #btnDawn .tool-label { display: none; } }
 </style>
 </head>
 <body>
@@ -226,6 +233,7 @@
         <button type="button" class="tool-btn" id="btnFontDown" aria-label="Diminuir letra">A−</button>
         <button type="button" class="tool-btn" id="btnFontUp" aria-label="Aumentar letra">A+</button>
         <button type="button" class="tool-btn" id="btnDawn" aria-pressed="false" aria-label="Modo Madrugada (tela suave)" title="Modo Madrugada">🌙<span class="tool-label"> Noite</span></button>
+        <button type="button" class="tool-btn sound-btn" id="btnSound" aria-pressed="false" aria-label="Ligar o som">🔈 Som</button>
       </div>
     </div>
   </header>
@@ -241,6 +249,7 @@
     </div>
     <div id="stage" aria-live="polite"></div>
     <p class="footer-note">Conteúdo devocional e espiritual 100% digital. Não substitui acompanhamento médico ou profissional.</p>
+    <p class="music-credit">Música: “Silent Night” — Kevin MacLeod (incompetech.com), licença <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>. Adaptada em loop para este quiz.</p>
   </main>
 
 <script>
@@ -615,6 +624,7 @@ function render() {
   stage.innerHTML = "";
   const view = ({ single: viewChoice, multi: viewChoice, interstitial: viewInterstitial, form: viewForm, loading: viewLoading, result: viewResult })[s.type];
   stage.appendChild(view(s));
+  if (window.__trilhaStep) window.__trilhaStep(s.type);
 }
 
 // ---------- etapas com opções ----------
@@ -928,6 +938,136 @@ $("btnBack").addEventListener("click", () => { if (state.idx > 0) history.back()
 $("stage").addEventListener("click", (e) => { if (performance.now() < (state.lockUntil || 0)) { e.stopPropagation(); e.preventDefault(); } }, true);
 setFontSize(state.fontSize);
 applyDawn();
+// ---------- Trilha natalina de fundo (versão de teste v2) ----------
+(function () {
+  const SRC = "./trilha-natalina-religiosa-quiz.mp3";
+  const VOL_BASE = 0.18, VOL_PEAK = 0.28, FADE_IN = 1.5, FADE_STEP = 1.5;
+  const KEY = "novena_natal_audio_v2";
+  const btn = $("btnSound");
+  let userMuted = false;
+  try { userMuted = localStorage.getItem(KEY) === "off"; } catch (_) {}
+  let audio = null, ctx = null, gain = null, playing = false, pending = false, resumeOnShow = false;
+  let target = VOL_BASE, fallbackRaf = 0, fallbackVol = 0;
+
+  const audible = () => playing && (!ctx || ctx.state === "running");
+  function ui() {
+    const on = audible() && !userMuted;
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.textContent = on ? "🔊 Som" : (userMuted ? "🔇 Sem som" : "🔈 Som");
+    btn.setAttribute("aria-label", on ? "Silenciar a música" : "Ligar a música");
+  }
+  function setup() {
+    if (audio) return;
+    audio = new Audio();
+    audio.preload = "auto";
+    audio.loop = true;
+    audio.setAttribute("playsinline", "");
+    audio.src = SRC;
+    try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (_) {}
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) {
+        ctx = new AC();
+        gain = ctx.createGain();
+        gain.gain.value = 0;
+        ctx.createMediaElementSource(audio).connect(gain).connect(ctx.destination);
+        ctx.onstatechange = ui;
+      }
+    } catch (_) { ctx = null; gain = null; }
+    if (!gain) audio.volume = 0;
+    try { audio.load(); } catch (_) {}
+  }
+  function rampTo(v, secs) {
+    if (gain && ctx) {
+      const t = ctx.currentTime, g = gain.gain;
+      g.cancelScheduledValues(t);
+      g.setValueAtTime(g.value, t);
+      g.linearRampToValueAtTime(v, t + secs);
+      return;
+    }
+    if (!audio) return;
+    cancelAnimationFrame(fallbackRaf);
+    const from = fallbackVol, t0 = performance.now();
+    const tick = (now) => {
+      const k = Math.min(1, (now - t0) / (secs * 1000));
+      fallbackVol = from + (v - from) * k;
+      try { audio.volume = Math.max(0, Math.min(1, fallbackVol)); } catch (_) {}
+      if (k < 1) fallbackRaf = requestAnimationFrame(tick);
+    };
+    fallbackRaf = requestAnimationFrame(tick);
+  }
+  function zero() {
+    if (gain) { gain.gain.cancelScheduledValues(ctx.currentTime); gain.gain.setValueAtTime(0, ctx.currentTime); }
+    else { fallbackVol = 0; try { audio.volume = 0; } catch (_) {} }
+  }
+  // Tenta tocar; se já toca mas o contexto estava travado, só destrava e faz o fade.
+  function play(fadeSecs) {
+    setup();
+    if (userMuted) return;
+    const fadeUp = () => { playing = true; rampTo(target, fadeSecs); ui(); };
+    if (ctx && ctx.state !== "running") {
+      ctx.resume().then(() => { if (playing) { zero(); fadeUp(); } else ui(); }).catch(() => {});
+    }
+    if (playing) { ui(); return; }
+    if (pending) return;
+    pending = true;
+    zero();
+    let p;
+    try { p = audio.play(); } catch (_) { p = null; }
+    const done = () => { pending = false; fadeUp(); };
+    const fail = () => { pending = false; playing = false; ui(); };
+    if (p && typeof p.then === "function") p.then(done).catch(fail); else done();
+  }
+  function pause(fadeSecs) {
+    playing = false;
+    ui();
+    if (!audio) return;
+    rampTo(0, fadeSecs);
+    setTimeout(() => { if (!playing) { try { audio.pause(); } catch (_) {} } }, fadeSecs * 1000 + 60);
+  }
+
+  // 1) Tenta sair tocando assim que a página abre (onde o navegador permitir)
+  play(FADE_IN);
+
+  // 2) Onde o celular bloquear: o 1º toque/clique/tecla em QUALQUER lugar libera na hora
+  const EVTS = ["pointerdown", "touchstart", "touchend", "pointerup", "click", "keydown"];
+  function unlock(e) {
+    if (e.target && e.target.closest && e.target.closest("#btnSound")) return;
+    if (userMuted || document.hidden) return;
+    if (audible()) { EVTS.forEach((t) => document.removeEventListener(t, unlock, true)); return; }
+    play(FADE_IN);
+  }
+  EVTS.forEach((t) => document.addEventListener(t, unlock, { capture: true, passive: true }));
+
+  btn.addEventListener("click", () => {
+    if (audible()) {
+      userMuted = true;
+      try { localStorage.setItem(KEY, "off"); } catch (_) {}
+      pause(0.4);
+    } else {
+      userMuted = false;
+      try { localStorage.setItem(KEY, "on"); } catch (_) {}
+      play(FADE_IN);
+    }
+  });
+
+  // Crescendo: 0.18 nas perguntas, 0.28 na montagem da oração e na revelação/oferta
+  window.__trilhaStep = (type) => {
+    target = (type === "loading" || type === "result") ? VOL_PEAK : VOL_BASE;
+    if (audible() && !userMuted) rampTo(target, FADE_STEP);
+  };
+
+  // Aba oculta: pausa; ao voltar, retoma suave só se estava tocando
+  function hide() { if (playing) { resumeOnShow = true; pause(0.25); } }
+  function show() { if (resumeOnShow && !userMuted) { resumeOnShow = false; play(FADE_STEP); } }
+  document.addEventListener("visibilitychange", () => { document.hidden ? hide() : show(); });
+  window.addEventListener("pagehide", hide);
+  window.addEventListener("pageshow", () => { if (!document.hidden) show(); });
+
+  window.__trilha = { get playing() { return audible(); }, get userMuted() { return userMuted; }, get target() { return target; },
+    level: () => (gain ? gain.gain.value : fallbackVol), get webaudio() { return !!gain; } };
+  ui();
+})();
 goTo(0, "replace");
 </script>
 </body>
