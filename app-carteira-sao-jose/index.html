@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1F4E3D">
+<meta name="robots" content="noindex, nofollow">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Carteira Abençoada">
+<title>Oração da Carteira Abençoada + 30 Jaculatórias de São José para Janeiro | Padre Gabriel</title>
+<style>
+  :root {
+    --bg: #F7F5EE;
+    --tint: #ECE7DA;
+    --surface: #FFFFFF;
+    --olive: #1F4E3D;
+    --olive-dark: #14362A;
+    --gold: #C99738;
+    --gold-dark: #8C651B;
+    --cedar: #6E472B;
+    --ink: #1D2621;
+    --muted: #4E5E56;
+    --border: #DDD5C4;
+    --ok: #1F6B48;
+    --ok-bg: #E0F1E8;
+    --fs: 18px;
+    --r: 18px;
+  }
+  body[data-dawn="true"] {
+    --bg: #121E19;
+    --tint: #1F3029;
+    --surface: #1A2923;
+    --olive: #87CFAF;
+    --olive-dark: #0D1713;
+    --gold: #E2B75B;
+    --gold-dark: #E7C272;
+    --cedar: #DFB58E;
+    --ink: #F2EFE9;
+    --muted: #B8C8C0;
+    --border: #2F483E;
+    --ok: #8CE0B7;
+    --ok-bg: #163326;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 var(--fs)/1.6 Georgia, "Times New Roman", serif;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overflow-wrap: break-word;
+  }
+  button, input { font: inherit; }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: #1F4E3D;
+    color: #F7F5EE;
+    border-bottom: 3px solid var(--gold);
+    padding: 8px 12px;
+    padding-top: calc(8px + env(safe-area-inset-top));
+  }
+  body[data-dawn="true"] .topbar { background: #0D1713; }
+  .tb-row { display: flex; align-items: center; gap: 10px; max-width: 720px; margin: 0 auto; }
+  .tb-icon { width: 38px; height: 38px; flex: none; display: block; }
+  .tb-title { flex: 1; min-width: 0; }
+  .tb-title b { display: block; font-size: 16px; line-height: 1.2; color: #F5DA97; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tb-title small { display: block; font: 600 12px/1.3 system-ui, sans-serif; color: #D7E5DE; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tools { display: flex; gap: 6px; flex: none; }
+  .tool {
+    min-width: 44px; height: 44px; border-radius: 12px;
+    border: 1px solid rgba(226, 183, 91, 0.45);
+    background: #29614D; color: #F7F5EE;
+    font: 700 15px system-ui, sans-serif; cursor: pointer; padding: 0 8px;
+  }
+  body[data-dawn="true"] .tool { background: #1B2C25; }
+  .tool:disabled { opacity: .4; cursor: default; }
+  .tool[aria-pressed="true"] { background: var(--gold); color: #121E19; border-color: var(--gold); }
+
+  main {
+    max-width: 720px; margin: 0 auto;
+    padding: 16px 14px calc(92px + env(safe-area-inset-bottom));
+    display: flex; flex-direction: column; gap: 16px;
+  }
+
+  .bnav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 25;
+    background: #1F4E3D;
+    border-top: 2px solid var(--gold);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  body[data-dawn="true"] .bnav { background: #0D1713; }
+  .bnav-inner { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 720px; margin: 0 auto; }
+  .nav-btn {
+    background: transparent; border: 0; border-top: 3px solid transparent;
+    color: #D2E2DA; padding: 8px 4px 10px;
+    font: 700 12.5px/1.15 system-ui, sans-serif; cursor: pointer;
+    min-height: 60px; overflow-wrap: anywhere;
+  }
+  .nav-btn span { display: block; font-size: 19px; margin-bottom: 2px; }
+  .nav-btn.active { color: #F5DA97; border-top-color: var(--gold); background: rgba(255, 255, 255, 0.06); }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--r); padding: 18px 16px;
+    box-shadow: 0 3px 12px rgba(31, 78, 61, 0.07);
+  }
+  .kicker { font: 700 .74em/1.3 system-ui, sans-serif; letter-spacing: .05em; text-transform: uppercase; color: var(--cedar); }
+  h1 { font-size: 1.4em; line-height: 1.25; margin: .3em 0; color: var(--olive); }
+  h2 { font-size: 1.14em; margin: 0 0 .4em; color: var(--olive); }
+  .muted { color: var(--muted); }
+  .small { font-size: .86em; }
+
+  .prayer-card { border: 2px solid var(--gold); border-radius: 16px; padding: 16px 14px; background: var(--bg); margin-top: 12px; }
+  .prayer-card h3 { margin: 0 0 8px; font-size: 1.02em; color: var(--cedar); }
+  .prayer-card p { margin: 0 0 10px; white-space: pre-line; }
+  .prayer-card p:last-of-type { margin-bottom: 12px; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    width: 100%; min-height: 52px; border: 0; border-radius: 14px;
+    padding: 12px 14px; font: 700 .92em/1.25 system-ui, sans-serif;
+    cursor: pointer; text-align: center;
+  }
+  .btn-gold { background: linear-gradient(180deg, #D9AA4E, #BC8A2B); color: #1A1408; }
+  .btn-ghost { background: var(--surface); color: var(--olive); border: 1.5px solid var(--border); }
+  .btn-sm { min-height: 44px; width: auto; padding: 8px 14px; font-size: .82em; }
+
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-weight: 700; margin-bottom: 6px; color: var(--olive); font-size: .92em; }
+  .field input {
+    width: 100%; min-height: 52px; border: 2px solid var(--border);
+    border-radius: 12px; padding: 10px 12px; background: var(--bg); color: var(--ink);
+  }
+  .field input:focus { outline: 3px solid rgba(201, 151, 56, 0.35); border-color: var(--gold); }
+
+  .prog { margin: 10px 0 14px; }
+  .prog-top { display: flex; justify-content: space-between; font: 700 .84em system-ui, sans-serif; color: var(--olive); }
+  .prog-bar { height: 12px; border-radius: 999px; background: var(--border); overflow: hidden; margin-top: 6px; }
+  .prog-bar span { display: block; height: 100%; background: linear-gradient(90deg, #1F4E3D, var(--gold)); transition: width .3s ease; }
+
+  .jac-list { display: flex; flex-direction: column; gap: 10px; }
+  .jac-item {
+    display: flex; gap: 12px; align-items: flex-start; width: 100%; text-align: left;
+    padding: 12px; min-height: 64px; border-radius: 14px;
+    border: 1.5px solid var(--border); background: var(--bg); color: var(--ink);
+    cursor: pointer; font: inherit;
+  }
+  .jac-item.on { border-color: var(--ok); background: var(--ok-bg); }
+  .jac-date {
+    flex: none; min-width: 56px; padding: 6px 8px; border-radius: 10px; text-align: center;
+    background: #1F4E3D; color: #F5DA97; font: 700 13px/1.2 system-ui, sans-serif;
+  }
+  .jac-item.on .jac-date { background: var(--ok); color: #fff; }
+  body[data-dawn="true"] .jac-item.on .jac-date { color: #0D1713; }
+  .jac-body { flex: 1; min-width: 0; }
+  .jac-body b { display: block; font: 700 .76em system-ui, sans-serif; color: var(--gold-dark); margin-bottom: 3px; }
+  .jac-item.on .jac-body b { color: var(--ok); }
+  .jac-body span { display: block; font-size: .94em; line-height: 1.45; }
+
+  .toast { text-align: center; font: 700 .84em system-ui, sans-serif; color: var(--ok); background: var(--ok-bg); border-radius: 10px; padding: 8px 12px; margin-top: 10px; }
+  .footer-note { text-align: center; font: 500 12.5px/1.4 system-ui, sans-serif; color: var(--muted); margin-top: 6px; }
+</style>
+</head>
+<body data-dawn="false">
+<header class="topbar">
+  <div class="tb-row">
+    <svg class="tb-icon" viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="20" cy="20" r="18" fill="rgba(201,151,56,0.18)" stroke="#E2B75B" stroke-width="1.6"/>
+      <rect x="11" y="14" width="18" height="13" rx="3" fill="none" stroke="#F5DA97" stroke-width="2"/>
+      <path d="M23 19 H29 V22 H23 Z" fill="#F5DA97"/>
+    </svg>
+    <div class="tb-title">
+      <b>Carteira Abençoada</b>
+      <small id="topCounter">São José · 30 Dias de Janeiro</small>
+    </div>
+    <div class="tools">
+      <button type="button" class="tool" id="btnFontDown" aria-label="Diminuir letra">A−</button>
+      <button type="button" class="tool" id="btnFontUp" aria-label="Aumentar letra">A+</button>
+      <button type="button" class="tool" id="btnDark" aria-pressed="false" aria-label="Modo Noite">🌙</button>
+    </div>
+  </div>
+</header>
+
+<main id="appRoot"></main>
+
+<nav class="bnav" aria-label="Menu principal">
+  <div class="bnav-inner">
+    <button type="button" class="nav-btn" data-route="carteira"><span>👛</span>Carteira &amp; Contas</button>
+    <button type="button" class="nav-btn" data-route="janeiro"><span>📅</span>30 Dias de Janeiro</button>
+    <button type="button" class="nav-btn" data-route="nomes"><span>✨</span>Meus Nomes</button>
+  </div>
+</nav>
+
+<script>
+const PREFS_KEY = "sao_jose_prefs";
+const STATE_KEY = "app_carteira_sao_jose_v1";
+
+const PRAYERS = [
+  {
+    title: "1) Oração da Carteira Abençoada",
+    sub: "Para rezar segurando a carteira ou o celular do banco",
+    body: "Em nome do Pai, do Filho e do Espírito Santo. Amém.\n\nSenhor Deus de toda providência, pela intercessão poderosa de São José, eu, {{nome}}, consagro hoje a minha carteira, a minha conta e todo o fruto do sustento de {{familia}}.\n\nAbençoai cada moeda e cada valor que aqui entrar, para que venha sempre de fonte limpa, honesta e abençoada. Dai-me sabedoria para tudo o que aqui sair, afastando prejuízos, golpes, desperdícios e apertos inesperados. Que esta carteira nunca fique vazia do necessário e seja instrumento de paz, dignidade e partilha durante todo o ano de 2027.\n\nSão José, guardião do pão de cada dia, velai sobre o sustento da minha casa. Amém!"
+  },
+  {
+    title: "2) Oração Rápida Antes de Sair de Casa ou Abrir o Trabalho",
+    sub: "Para consagrar o passo e o esforço do dia",
+    body: "São José Operário, abençoai o meu passo, o meu trabalho e as pessoas que vou encontrar hoje. Guardai {{nome}} e {{familia}} de todo mal e fazei prosperar o esforço honesto das minhas mãos. Amém."
+  },
+  {
+    title: "3) Oração de Gratidão ao Receber um Pagamento ou Benefício",
+    sub: "Para agradecer e pedir multiplicação com sabedoria",
+    body: "Obrigado, Senhor, por este recurso que chegou às minhas mãos hoje. Pela intercessão de São José, multiplicai este pão sobre {{familia}}, conservai-nos em humildade e dai-nos paz para administrar cada centavo com sabedoria. Amém."
+  }
+];
+
+const JACULATORIAS = [
+  ["01/01", "São José, consagro a vós o primeiro dia e todo o sustento deste ano novo."],
+  ["02/01", "São José Operário, abri diante de mim portas de trabalho que ninguém possa fechar."],
+  ["03/01", "São José, provedor fiel, fazei render o pão na mesa da minha família."],
+  ["04/01", "São José, homem justo, livrai minha casa de prejuízos e gastos inesperados."],
+  ["05/01", "São José, dai-me sabedoria para administrar cada real com paz e prudência."],
+  ["06/01", "São José, no Dia de Reis, conduzi bênçãos e provisão até a porta do meu lar."],
+  ["07/01", "São José, afastai da minha mente a ansiedade pelas contas deste mês."],
+  ["08/01", "São José, abençoai as minhas mãos e todo esforço honesto que fizer hoje."],
+  ["09/01", "São José, destravai os caminhos e os pagamentos que pareciam parados."],
+  ["10/01", "São José, guardião de Nazaré, protegei meu teto, minha saúde e meus remédios."],
+  ["11/01", "São José, ensinai-me a confiar no cuidado silencioso de Deus hoje."],
+  ["12/01", "São José, colocai pessoas honestas e justas nos meus negócios e acordos."],
+  ["13/01", "São José, cortai o peso das dívidas antigas e abri saídas de alívio."],
+  ["14/01", "São José, transformai o meu cansaço em esperança viva neste dia."],
+  ["15/01", "São José, na metade de janeiro, renovai as forças e a fartura da minha casa."],
+  ["16/01", "São José, livrai-me de ciladas financeiras, golpes e decisões apressadas."],
+  ["17/01", "São José, olhai por cada filho e familiar que precisa de trabalho digno."],
+  ["18/01", "São José, onde meus cálculos não alcançam, chegai com a providência do Céu."],
+  ["19/01", "São José, neste dia 19 dedicado a vós, derramai uma graça especial sobre meu sustento."],
+  ["20/01", "São José, dai-me calma para honrar meus compromissos sem perder o sono."],
+  ["21/01", "São José, abençoai cada entrada e cada saída da minha carteira hoje."],
+  ["22/01", "São José, fazei brotar novas oportunidades onde o caminho parecia seco."],
+  ["23/01", "São José, guardai a paz entre os meus quando falarmos de contas e planos."],
+  ["24/01", "São José, agradeço antecipadamente pelas portas que já estais abrindo."],
+  ["25/01", "São José, sustentai minha casa nesta reta final do mês com serenidade."],
+  ["26/01", "São José, fazei sobrar paz e dignidade quando todos os compromissos forem pagos."],
+  ["27/01", "São José, protegei o fruto do meu trabalho contra toda inveja ou atraso."],
+  ["28/01", "São José, preparai um mês de fevereiro ainda mais abençoado para nós."],
+  ["29/01", "São José, obrigado por cada livramento silencioso que recebi em janeiro."],
+  ["30/01", "São José, provedor de nossas famílias, permanecei para sempre no comando do nosso sustento! Amém."]
+];
+
+const $ = (id) => document.getElementById(id);
+let prefs = {};
+try { prefs = JSON.parse(localStorage.getItem(PREFS_KEY)) || {}; } catch (_) {}
+
+let st = { doneDays: [] };
+try {
+  const saved = JSON.parse(localStorage.getItem(STATE_KEY));
+  if (saved && Array.isArray(saved.doneDays)) st.doneDays = saved.doneDays;
+} catch (_) {}
+
+let user = { nome: "", familia: "" };
+try {
+  user.nome = localStorage.getItem("sao_jose_nome") || "";
+  user.familia = localStorage.getItem("sao_jose_familia") || "";
+} catch (_) {}
+
+let fontSize = prefs.fontSize || 18;
+let dawn = Boolean(prefs.dawn);
+let lastTapByKey = {};
+
+function guardTap(key, ms = 260) {
+  const now = performance.now();
+  if (now - (lastTapByKey[key] || 0) < ms) return false;
+  lastTapByKey[key] = now;
+  return true;
+}
+
+function saveState() {
+  try { localStorage.setItem(STATE_KEY, JSON.stringify(st)); } catch (_) {}
+}
+function saveUser() {
+  try {
+    localStorage.setItem("sao_jose_nome", user.nome);
+    localStorage.setItem("sao_jose_familia", user.familia);
+  } catch (_) {}
+}
+function savePrefs() {
+  try { localStorage.setItem(PREFS_KEY, JSON.stringify({ fontSize, dawn })); } catch (_) {}
+}
+
+function applyFont(sz) {
+  fontSize = Math.max(16, Math.min(26, sz));
+  document.documentElement.style.setProperty("--fs", fontSize + "px");
+  $("btnFontDown").disabled = fontSize <= 16;
+  $("btnFontUp").disabled = fontSize >= 26;
+  savePrefs();
+}
+function applyDark() {
+  document.body.setAttribute("data-dawn", dawn ? "true" : "false");
+  $("btnDark").setAttribute("aria-pressed", dawn ? "true" : "false");
+}
+
+function fill(txt) {
+  const nome = user.nome.trim() || "alma querida";
+  const fam = user.familia.trim() || "toda a minha casa";
+  return String(txt).replace(/\{\{nome\}\}/g, nome).replace(/\{\{familia\}\}/g, fam);
+}
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function updateHeader() {
+  const n = st.doneDays.length;
+  $("topCounter").textContent = n > 0 ? `📅 ${n} de 30 dias de janeiro` : "São José · 30 Dias de Janeiro";
+}
+
+function getRoute() {
+  const h = (location.hash || "#/carteira").replace(/^#\/?/, "");
+  return h || "carteira";
+}
+
+function setNavActive(route) {
+  document.querySelectorAll(".nav-btn").forEach((b) => {
+    b.classList.toggle("active", b.dataset.route === route);
+  });
+}
+
+function renderCarteira() {
+  const quickSetup = !user.nome.trim() ? `
+    <section class="card">
+      <div class="kicker">Personalização Rápida</div>
+      <h1>Abençoe sua carteira e caminhe os 30 dias de janeiro com São José</h1>
+      <p class="muted small">Se quiser colocar seu nome e o da sua família dentro das orações abaixo, preencha aqui:</p>
+      <form id="fQuick">
+        <div class="field">
+          <label for="qNome">Seu nome</label>
+          <input id="qNome" type="text" maxlength="50" placeholder="Ex.: Maria Lúcia" value="${esc(user.nome)}">
+        </div>
+        <div class="field">
+          <label for="qFam">Nomes da sua família ou trabalho (opcional)</label>
+          <input id="qFam" type="text" maxlength="140" placeholder="Ex.: meu esposo José, meus filhos Marcos e Ana" value="${esc(user.familia)}">
+        </div>
+        <button type="submit" class="btn btn-gold">Aplicar nas orações ✓</button>
+      </form>
+    </section>
+  ` : "";
+
+  const prayersHtml = PRAYERS.map((p, i) => `
+    <div class="prayer-card">
+      <h3>${esc(p.title)}</h3>
+      <p class="muted small" style="margin-bottom:10px">${esc(p.sub)}</p>
+      <p>${esc(fill(p.body))}</p>
+      <button type="button" class="btn btn-ghost btn-sm" data-copy-p="${i}">Copiar esta oração</button>
+      <div class="toast" id="pToast${i}" style="display:none">✓ Oração copiada!</div>
+    </div>
+  `).join("");
+
+  return `
+    ${quickSetup}
+    <section class="card">
+      <div class="kicker">Carteira e Sustento de Janeiro</div>
+      <h2>As 3 Orações Práticas com São José</h2>
+      <p class="muted small">Personalizadas para ${esc(fill("{{nome}} e {{familia}}"))}.</p>
+      ${prayersHtml}
+    </section>
+    <p class="footer-note">Conteúdo devocional e espiritual 100% digital · Padre Gabriel</p>
+  `;
+}
+
+function renderJaneiro() {
+  const n = st.doneDays.length;
+  const pct = Math.round((n / 30) * 100);
+  const itemsHtml = JACULATORIAS.map(([date, text], idx) => {
+    const dayNum = idx + 1;
+    const isDone = st.doneDays.includes(dayNum);
+    return `
+      <button type="button" class="jac-item ${isDone ? "on" : ""}" data-jac="${dayNum}" aria-pressed="${isDone ? "true" : "false"}">
+        <span class="jac-date">${isDone ? "✓ " : ""}${date}</span>
+        <span class="jac-body">
+          <b>${isDone ? "✓ Rezado" : "Toque para marcar como rezado"}</b>
+          <span>“${esc(text)}”</span>
+        </span>
+      </button>
+    `;
+  }).join("");
+
+  return `
+    <section class="card">
+      <div class="kicker">Caminhada Diária · 30 Segundos por Dia</div>
+      <h1>30 Jaculatórias de São José para Janeiro</h1>
+      <p class="muted small">Abra uma jaculatória por dia de 01/01 a 30/01 e toque no cartão para marcar como rezada.</p>
+      <div class="prog">
+        <div class="prog-top"><span id="jacProgText">${n} de 30 dias de janeiro</span><span>${pct}%</span></div>
+        <div class="prog-bar"><span style="width:${pct}%"></span></div>
+      </div>
+      <div class="jac-list">${itemsHtml}</div>
+    </section>
+    <p class="footer-note">Conteúdo devocional e espiritual 100% digital · Padre Gabriel</p>
+  `;
+}
+
+function renderNomes() {
+  return `
+    <section class="card">
+      <div class="kicker">Personalização Compartilhada</div>
+      <h1>Meus Nomes</h1>
+      <p class="muted small">Os nomes salvos aqui aparecem nas 3 Orações da Carteira e também no App Principal de São José da Providência.</p>
+      <form id="fNomes">
+        <div class="field">
+          <label for="nNome">Seu nome</label>
+          <input id="nNome" type="text" maxlength="50" placeholder="Ex.: Maria Lúcia" value="${esc(user.nome)}" required>
+        </div>
+        <div class="field">
+          <label for="nFam">Nomes da sua família ou trabalho (opcional)</label>
+          <input id="nFam" type="text" maxlength="140" placeholder="Ex.: meu esposo José, meus filhos Marcos e Ana" value="${esc(user.familia)}">
+        </div>
+        <button type="submit" class="btn btn-gold">Salvar meus nomes ✓</button>
+        <div class="toast" id="nomesToast" style="display:none">✓ Nomes salvos e aplicados nas orações!</div>
+      </form>
+    </section>
+  `;
+}
+
+function render() {
+  updateHeader();
+  const route = getRoute();
+  setNavActive(route);
+  const root = $("appRoot");
+
+  if (route === "janeiro") {
+    root.innerHTML = renderJaneiro();
+    root.querySelectorAll("[data-jac]").forEach((b) => b.addEventListener("click", () => {
+      if (!guardTap("jac_" + b.dataset.jac, 260)) return;
+      const dayNum = parseInt(b.dataset.jac, 10);
+      if (st.doneDays.includes(dayNum)) {
+        st.doneDays = st.doneDays.filter((x) => x !== dayNum);
+      } else {
+        st.doneDays.push(dayNum);
+        st.doneDays.sort((a, b) => a - b);
+      }
+      saveState();
+      render();
+    }));
+  } else if (route === "nomes") {
+    root.innerHTML = renderNomes();
+    $("fNomes").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!guardTap("save_form", 260)) return;
+      user.nome = $("nNome").value.trim();
+      user.familia = $("nFam").value.trim();
+      saveUser();
+      const t = $("nomesToast");
+      if (t) t.style.display = "block";
+    });
+  } else {
+    root.innerHTML = renderCarteira();
+    const fQuick = $("fQuick");
+    if (fQuick) {
+      fQuick.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!guardTap("save_form", 260)) return;
+        user.nome = $("qNome").value.trim();
+        user.familia = $("qFam").value.trim();
+        saveUser();
+        render();
+      });
+    }
+    root.querySelectorAll("[data-copy-p]").forEach((b) => b.addEventListener("click", async () => {
+      const i = parseInt(b.dataset.copyP, 10);
+      const txt = fill(PRAYERS[i].body);
+      try { await navigator.clipboard.writeText(txt); } catch (_) {}
+      const t = $("pToast" + i);
+      if (t) t.style.display = "block";
+    }));
+  }
+}
+
+document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => {
+  location.hash = "#/" + b.dataset.route;
+}));
+window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
+$("btnFontUp").addEventListener("click", () => applyFont(fontSize + 2));
+$("btnFontDown").addEventListener("click", () => applyFont(fontSize - 2));
+$("btnDark").addEventListener("click", () => { dawn = !dawn; applyDark(); savePrefs(); });
+
+applyFont(fontSize);
+applyDark();
+render();
+</script>
+</body>
+</html>
