@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5C3A21">
+<meta name="robots" content="noindex, nofollow">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="São José da Providência">
+<title>São José da Providência — 7 Dias pelo Sustento e Portas Abertas | Padre Gabriel</title>
+<style>
+  :root {
+    --linen: #FBF7F0;
+    --tint: #F3EAD9;
+    --surface: #FFFFFF;
+    --cedar: #5C3A21;
+    --cedar-dark: #3F2614;
+    --olive: #2E5A44;
+    --olive-bg: #E2F0E8;
+    --gold: #C5963E;
+    --gold-dark: #8A631D;
+    --ink: #261E18;
+    --muted: #5F5044;
+    --border: #E5D9C5;
+    --fs: 18px;
+    --r: 18px;
+  }
+  body[data-dawn="true"] {
+    --linen: #1A1512;
+    --tint: #2B221C;
+    --surface: #241D18;
+    --cedar: #E8C785;
+    --cedar-dark: #140F0C;
+    --olive: #68B58E;
+    --olive-bg: #1B3629;
+    --gold: #DFB45E;
+    --gold-dark: #E8C272;
+    --ink: #F3ECE1;
+    --muted: #CBBFAC;
+    --border: #43352B;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+  body {
+    margin: 0;
+    background: var(--linen);
+    color: var(--ink);
+    font: 400 var(--fs)/1.6 Georgia, "Times New Roman", serif;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overflow-wrap: break-word;
+  }
+  button, input, textarea { font: inherit; }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: #422816;
+    color: #FBF6EE;
+    border-bottom: 3px solid var(--gold);
+    padding: 8px 12px;
+    padding-top: calc(8px + env(safe-area-inset-top));
+  }
+  body[data-dawn="true"] .topbar { background: #140F0C; }
+  .tb-row { display: flex; align-items: center; gap: 10px; max-width: 720px; margin: 0 auto; }
+  .tb-icon { width: 38px; height: 38px; flex: none; display: block; }
+  .tb-title { flex: 1; min-width: 0; }
+  .tb-title b { display: block; font-size: 16px; line-height: 1.2; color: #F4D89A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tb-title small { display: block; font: 600 12px/1.3 system-ui, sans-serif; color: #E2D2BC; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tools { display: flex; gap: 6px; flex: none; }
+  .tool {
+    min-width: 44px; height: 44px; border-radius: 12px;
+    border: 1px solid rgba(223, 180, 94, 0.45);
+    background: #55351E; color: #FBF6EE;
+    font: 700 15px system-ui, sans-serif; cursor: pointer; padding: 0 8px;
+  }
+  body[data-dawn="true"] .tool { background: #261D17; }
+  .tool:disabled { opacity: .4; cursor: default; }
+  .tool[aria-pressed="true"] { background: var(--gold); color: #1A1512; border-color: var(--gold); }
+
+  main {
+    max-width: 720px; margin: 0 auto;
+    padding: 16px 14px calc(92px + env(safe-area-inset-bottom));
+    display: flex; flex-direction: column; gap: 16px;
+  }
+
+  .bnav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 25;
+    background: #422816;
+    border-top: 2px solid var(--gold);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  body[data-dawn="true"] .bnav { background: #140F0C; }
+  .bnav-inner {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    max-width: 720px; margin: 0 auto;
+  }
+  .nav-btn {
+    background: transparent; border: 0; border-top: 3px solid transparent;
+    color: #DFD0BA; padding: 8px 2px 10px;
+    font: 700 12px/1.15 system-ui, sans-serif; cursor: pointer;
+    min-height: 60px; overflow-wrap: anywhere;
+  }
+  .nav-btn span { display: block; font-size: 19px; margin-bottom: 2px; }
+  .nav-btn.active { color: #F5DA9C; border-top-color: var(--gold); background: rgba(255, 255, 255, 0.06); }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--r); padding: 18px 16px;
+    box-shadow: 0 3px 12px rgba(92, 58, 33, 0.07);
+  }
+  .kicker { font: 700 .74em/1.3 system-ui, sans-serif; letter-spacing: .05em; text-transform: uppercase; color: var(--olive); }
+  h1 { font-size: 1.42em; line-height: 1.25; margin: .3em 0; color: var(--cedar); }
+  h2 { font-size: 1.15em; margin: 0 0 .45em; color: var(--cedar); }
+  h3 { font-size: 1.02em; margin: 0 0 .35em; color: var(--gold-dark); }
+  .muted { color: var(--muted); }
+  .small { font-size: .86em; }
+  .center { text-align: center; }
+
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-weight: 700; margin-bottom: 6px; color: var(--cedar); font-size: .92em; }
+  .field input, .add input {
+    width: 100%; min-height: 52px; border: 2px solid var(--border);
+    border-radius: 12px; padding: 10px 12px; background: var(--linen); color: var(--ink);
+  }
+  .field input:focus, .add input:focus { outline: 3px solid rgba(197, 150, 62, 0.35); border-color: var(--gold); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    width: 100%; min-height: 54px; border: 0; border-radius: 14px;
+    padding: 12px 14px; font: 700 .94em/1.25 system-ui, sans-serif;
+    cursor: pointer; text-align: center; text-decoration: none;
+  }
+  .btn-gold { background: linear-gradient(180deg, #D3A44B, #B5842C); color: #1E140B; }
+  .btn-olive { background: var(--olive); color: #fff; }
+  body[data-dawn="true"] .btn-olive { color: #0F1D16; }
+  .btn-cedar { background: #5C3A21; color: #FBF6EE; }
+  .btn-ghost { background: transparent; color: var(--cedar); border: 2px solid var(--border); }
+  .btn-sm { min-height: 44px; width: auto; padding: 8px 12px; font-size: .82em; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+
+  .prog { margin: 10px 0 4px; }
+  .prog-top { display: flex; justify-content: space-between; font: 700 .82em system-ui, sans-serif; color: var(--cedar); }
+  .prog-bar { height: 12px; border-radius: 999px; background: var(--border); overflow: hidden; margin-top: 6px; }
+  .prog-bar span { display: block; height: 100%; background: linear-gradient(90deg, var(--olive), var(--gold)); transition: width .3s ease; }
+
+  .streak { display: flex; gap: 12px; align-items: flex-start; background: var(--tint); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; }
+  .streak-i { font-size: 1.5em; flex: none; }
+  .streak b { display: block; color: var(--cedar); font-size: .95em; }
+  .streak p { margin: 2px 0 0; font-size: .88em; color: var(--muted); }
+
+  .days { display: flex; flex-direction: column; gap: 10px; }
+  .day-btn {
+    display: flex; gap: 12px; align-items: center; width: 100%; text-align: left;
+    background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px;
+    padding: 12px; cursor: pointer; color: var(--ink); font: inherit; min-height: 68px;
+  }
+  .day-btn.cur { border: 2px solid var(--gold); background: var(--tint); }
+  .day-btn.on { border-color: var(--olive); }
+  .day-n {
+    flex: none; width: 46px; height: 46px; border-radius: 12px;
+    background: #5C3A21; color: #F5DA9C; display: grid; place-items: center;
+    font: 700 18px system-ui, sans-serif;
+  }
+  .day-btn.on .day-n { background: var(--olive); color: #fff; }
+  body[data-dawn="true"] .day-btn.on .day-n { color: #0F1D16; }
+  .day-t { min-width: 0; flex: 1; }
+  .day-t b { display: block; font-size: .94em; line-height: 1.3; color: var(--cedar); }
+  .day-t small { display: block; color: var(--muted); font: 600 .74em/1.35 system-ui, sans-serif; margin-top: 3px; }
+
+  .seals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .seal { border: 2px dashed var(--border); border-radius: 14px; padding: 12px 10px; text-align: center; background: var(--linen); }
+  .seal.on { border: 2px solid var(--gold); background: var(--tint); }
+  .seal-i { font-size: 1.7em; line-height: 1.2; }
+  .seal-n { font-weight: 700; font-size: .88em; color: var(--cedar); margin-top: 4px; }
+  .seal-d { font: 600 .72em/1.35 system-ui, sans-serif; color: var(--muted); margin-top: 4px; }
+
+  .verse { border-left: 5px solid var(--gold); background: var(--tint); padding: 12px 14px; border-radius: 0 12px 12px 0; font-style: italic; margin: 14px 0; }
+  .verse cite { display: block; font: 700 .8em system-ui, sans-serif; font-style: normal; margin-top: 6px; color: var(--olive); }
+  .priest { display: flex; gap: 12px; align-items: flex-start; margin: 14px 0; }
+  .priest img { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); flex: none; }
+  .priest p { margin: 0; }
+  .prayer { border: 2px solid var(--gold); border-radius: 16px; padding: 16px 14px; margin: 14px 0; background: var(--linen); }
+  .prayer-h { font: 700 .78em system-ui, sans-serif; text-transform: uppercase; letter-spacing: .05em; color: var(--gold-dark); margin-bottom: 8px; }
+  .prayer p { margin: 0 0 10px; white-space: pre-line; }
+  .prayer p:last-child { margin-bottom: 0; }
+
+  .contas { display: flex; flex-direction: column; gap: 8px; margin: 12px 0 16px; }
+  .conta {
+    display: flex; gap: 10px; align-items: center; text-align: left; width: 100%; min-height: 56px;
+    border: 2px solid var(--border); background: var(--linen); color: var(--ink);
+    border-radius: 14px; padding: 10px 12px; cursor: pointer; font: inherit; font-size: .92em;
+  }
+  .conta.on { border-color: var(--olive); background: var(--olive-bg); }
+  .conta-n {
+    flex: none; width: 32px; height: 32px; border-radius: 50%;
+    background: var(--gold); color: #1E140B; display: grid; place-items: center;
+    font: 700 15px system-ui, sans-serif;
+  }
+  .conta.on .conta-n { background: var(--olive); color: #fff; }
+  body[data-dawn="true"] .conta.on .conta-n { color: #0F1D16; }
+
+  .done-box { background: var(--olive-bg); color: var(--olive); border: 2px solid var(--olive); border-radius: 16px; padding: 16px 14px; margin-top: 14px; }
+  .done-box b { display: block; margin-bottom: 6px; }
+  .done-box p { margin: 0 0 12px; color: var(--ink); }
+
+  .acc-list { display: flex; flex-direction: column; gap: 10px; }
+  .acc { background: var(--linen); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+  .acc summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px; cursor: pointer; min-height: 54px; font-weight: 700; color: var(--cedar); }
+  .acc summary::-webkit-details-marker { display: none; }
+  .acc-b { padding: 0 14px 14px; border-top: 1px solid var(--border); padding-top: 10px; }
+  .acc-b p { margin: 0 0 8px; }
+  .acc-b p:last-child { margin-bottom: 0; }
+  .chev { flex: none; color: var(--gold-dark); transition: transform .2s; }
+  .acc[open] .chev { transform: rotate(180deg); }
+
+  .add { display: flex; gap: 8px; margin: 12px 0; }
+  .add .btn { width: auto; flex: none; min-height: 52px; }
+  .mural-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .mural-item {
+    display: flex; flex-direction: column; gap: 10px;
+    border: 1.5px solid var(--border); border-radius: 14px; padding: 12px; background: var(--linen);
+  }
+  .mural-item.prov { border-color: var(--olive); background: var(--olive-bg); }
+  .mural-txt { font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
+  .mural-actions { display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .status-btn {
+    min-height: 44px; padding: 8px 12px; border-radius: 12px; border: 1.5px solid var(--gold);
+    background: var(--surface); color: var(--cedar); font: 700 .82em system-ui, sans-serif; cursor: pointer;
+  }
+  .mural-item.prov .status-btn { background: var(--olive); border-color: var(--olive); color: #fff; }
+  body[data-dawn="true"] .mural-item.prov .status-btn { color: #0F1D16; }
+  .del-btn { width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--border); background: transparent; color: var(--muted); cursor: pointer; font-weight: 700; }
+
+  .toast { text-align: center; font: 700 .84em system-ui, sans-serif; color: var(--olive); background: var(--olive-bg); border-radius: 10px; padding: 8px 12px; margin-top: 10px; }
+  .footer-note { text-align: center; font: 500 12.5px/1.4 system-ui, sans-serif; color: var(--muted); margin-top: 8px; }
+
+  @media (max-width: 400px) {
+    .row { grid-template-columns: 1fr; }
+    .add { flex-direction: column; }
+    .add .btn { width: 100%; }
+  }
+</style>
+</head>
+<body data-dawn="false">
+<header class="topbar">
+  <div class="tb-row">
+    <svg class="tb-icon" viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="20" cy="20" r="18" fill="rgba(197,150,62,0.18)" stroke="#DFB45E" stroke-width="1.6"/>
+      <circle cx="20" cy="14" r="5" fill="none" stroke="#F5DA9C" stroke-width="2.2"/>
+      <path d="M20 19 V30 M20 24 H25 M20 28 H23.5" stroke="#F5DA9C" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
+    <div class="tb-title">
+      <b>São José da Providência</b>
+      <small id="topCounter">7 Chaves para 2027 (30/12 a 05/01)</small>
+    </div>
+    <div class="tools">
+      <button type="button" class="tool" id="btnFontDown" aria-label="Diminuir letra">A−</button>
+      <button type="button" class="tool" id="btnFontUp" aria-label="Aumentar letra">A+</button>
+      <button type="button" class="tool" id="btnDark" aria-pressed="false" aria-label="Modo Noite">🌙</button>
+    </div>
+  </div>
+</header>
+
+<main id="appRoot"></main>
+
+<nav class="bnav" aria-label="Menu principal">
+  <div class="bnav-inner">
+    <button type="button" class="nav-btn" data-route="inicio"><span>🏠</span>Início</button>
+    <button type="button" class="nav-btn" data-route="guia"><span>🗝️</span>Guia &amp; Orações</button>
+    <button type="button" class="nav-btn" data-route="mural"><span>📋</span>Mural</button>
+    <button type="button" class="nav-btn" data-route="nomes"><span>✨</span>Meus Nomes</button>
+  </div>
+</nav>
+
+<script src="../sao-jose-providencia/padre-gabriel.js"></script>
+<script>
+// PADRE_PHOTO carregado via ../sao-jose-providencia/padre-gabriel.js
+
+const PREFS_KEY = "sao_jose_prefs";
+const STATE_KEY = "app_sao_jose_providencia_v1";
+const CLAMOR = "São José, providenciai e abri as portas do nosso lar!";
+
+const SEALS = [
+  { need: 1, icon: "🗝️", name: "Peso Entregue", desc: "Dia 1 firmado (30/12) — o aperto de 2026 foi entregue a São José", locked: "Conclua o Dia 1" },
+  { need: 3, icon: "✨", name: "Virada Abençoada", desc: "Dia 3 firmado (01/01) — primeiro dia de 2027 consagrado na providência", locked: "Conclua 3 dias" },
+  { need: 5, icon: "🛠️", name: "Mãos Abençoadas", desc: "Dia 5 firmado (03/01) — trabalho, renda e sabedoria nas mãos de Deus", locked: "Conclua 5 dias" },
+  { need: 7, icon: "🍞", name: "Casa Provida", desc: "Dia 7 firmado (05/01) — 7 Chaves completas com São José para 2027", locked: "Conclua os 7 dias" }
+];
+
+const DAYS = [
+  {
+    day: 1, date: "30/12/2026", title: "Chave 1: Entregar o Peso Financeiro de 2026",
+    verse: "“Lançai sobre Ele toda a vossa preocupação, porque Ele cuida de vós.”", cite: "1 Pedro 5,7",
+    reflection: "Muita gente termina dezembro cansada não só do corpo, mas da cabeça que não para de somar contas. Hoje, antes de o ano virar, São José convida você a fazer um gesto concreto de fé: parar de tentar carregar o sustento na força da ansiedade e colocar cada pendência diante de Deus. Quem entrega primeiro a preocupação abre espaço para a providência trabalhar.",
+    prayer: "Glorioso São José, provedor silencioso e fiel da Sagrada Família, neste primeiro dia de caminhada eu, {{nome}}, coloco diante de vós o cansaço financeiro de 2026 e toda a vida de {{familia}}{{intencao}}.\n\nTirai dos meus ombros o peso da angústia e do medo de não dar conta. Recebei cada conta em aberto, cada valor que me preocupa e cada imprevisto que me assustou neste ano. Dai-me um coração calmo, confiante e atento aos caminhos que Deus vai abrir a partir de hoje. Amém.",
+    padreDone: "{{nome}}, primeira chave entregue! Hoje você tirou o peso financeiro de 2026 dos seus ombros e colocou nas mãos de São José."
+  },
+  {
+    day: 2, date: "31/12/2026", title: "Chave 2: Fechar as Portas do Desperdício e dos Imprevistos na Virada",
+    verse: "“Se o Senhor não edificar a casa, em vão trabalham os que a constroem.”", cite: "Salmo 127,1",
+    reflection: "Você já sentiu que o dinheiro entra, mas parece escapar por rachaduras invisíveis — um conserto de última hora, um gasto imprevisto, algo que quebra bem na hora errada? Na véspera de 2027, pedimos a São José, guardião do teto de Nazaré, que sele a nossa casa contra o desperdício e abençoe tudo aquilo que entra e sai do nosso orçamento.",
+    prayer: "São José, guardião prudente do lar de Jesus e de Maria, neste último dia de 2026 eu, {{nome}}, peço a vossa guarda sobre a casa e os bens de {{familia}}{{intencao}}.\n\nFechai toda brecha por onde o fruto do nosso esforço se perdia sem explicação. Livrai o nosso lar de prejuízos repentinos, de gastos evitáveis e de toda confusão financeira na entrada deste novo ano. Que o nosso orçamento em 2027 seja firme, protegido e multiplicado pela bênção de Deus. Amém.",
+    padreDone: "Na véspera da virada, sua casa foi colocada sob a ordem e a honestidade de Nazaré. Entre em 2027 com o coração leve."
+  },
+  {
+    day: 3, date: "01/01/2027", title: "Chave 3: Consagrar o Pão de Cada Dia em Janeiro",
+    verse: "“O pão nosso de cada dia nos dai hoje.”", cite: "Mateus 6,11",
+    reflection: "Primeiro dia de 2027! Que bênção começar o ano consagrando a mesa, a dispensa e os remédios da sua família. Quando Jesus ensinou o Pai-Nosso, Ele não disse para termos vergonha de pedir o pão de cada dia: Ele mostrou que o Pai do Céu se importa com a nossa comida, a nossa saúde e a nossa moradia. Hoje entregamos o mês de janeiro inteiro nas mãos de São José.",
+    prayer: "Glorioso São José, a quem Deus confiou o sustento do Menino Jesus, neste primeiro dia de janeiro de 2027 eu, {{nome}}, consagro a vós a mesa, a saúde e o pão diário de {{familia}}{{intencao}}.\n\nQue neste mês de janeiro e em todos os meses deste ano nunca falte o alimento honesto na mesa, o remédio necessário nem a paz dentro do nosso teto. Abençoai cada compra, cada escolha e cada real que passar por nossas mãos. Fazei brilhar sobre nós a providência fiel do Pai. Amém.",
+    padreDone: "Feliz Ano Novo, {{nome}}! O primeiro dia de 2027 começou consagrando o seu pão de cada dia. Deus honra quem coloca Ele em primeiro lugar."
+  },
+  {
+    day: 4, date: "02/01/2027", title: "Chave 4: Abrir Portas de Trabalho, Renda e Benefícios Travados",
+    verse: "“Eis que abri diante de ti uma porta que ninguém pode fechar.”", cite: "Apocalipse 3,8",
+    reflection: "São José não ficou de braços cruzados: ele trabalhou na carpintaria com dignidade e capricho, ensinando o próprio Jesus o valor do ofício. Hoje rezamos por toda porta profissional, venda, serviço, processo ou benefício que ficou parado em 2026. Quando Deus decide destravar um caminho, nenhum atraso humano consegue impedir a hora da graça.",
+    prayer: "São José Operário, padroeiro dos trabalhadores e das causas de sustento, neste quarto dia eu, {{nome}}, apresento a vós o trabalho, os projetos e as fontes de renda de {{familia}}{{intencao}}.\n\nIntercedei junto ao Senhor para que se destravem as portas que pareciam emperradas. Trazei oportunidades dignas, bons clientes, salários justos e a liberação de tudo o que é de direito e ficou parado. Abençoai o suor do nosso rosto e fazei prosperar o bem que realizamos com honestidade. Amém.",
+    padreDone: "Quarta chave firmada! Onde havia porta trancada no trabalho ou na renda, hoje a fé pediu passagem com firmeza."
+  },
+  {
+    day: 5, date: "03/01/2027", title: "Chave 5: Sabedoria para Administrar e Fazer Render",
+    verse: "“Com sabedoria se constrói a casa, e com prudência ela se firma.”", cite: "Provérbios 24,3",
+    reflection: "Providência não é só dinheiro entrando — é também clareza para decidir bem, dizer “não” ao que prejudica e enxergar oportunidades onde antes só víamos aperto. São José era homem justo e prudente: sabia ouvir Deus no silêncio e agir no momento exato. Hoje pedimos a graça da sabedoria prática para governar bem a nossa casa em 2027.",
+    prayer: "Justo e prudentíssimo São José, neste quinto dia eu, {{nome}}, peço a luz do Espírito Santo sobre as decisões financeiras de {{familia}}{{intencao}}.\n\nLivrai-nos de escolhas precipitadas, de promessas enganosas e de negócios que tragam prejuízo. Dai-nos clareza para organizar prioridades, paz para planejar o mês e criatividade abençoada para multiplicar o que Deus coloca em nossas mãos. Que a ordem e a prudência de Nazaré reinem em nossa casa. Amém.",
+    padreDone: "Cinco dias de fidelidade! A sabedoria para administrar e fazer o dinheiro render também é um milagre que Deus concede."
+  },
+  {
+    day: 6, date: "04/01/2027", title: "Chave 6: Alívio das Dívidas e Justiça nos Acordos",
+    verse: "“O Senhor é justo e ama a justiça; os homens retos contemplarão a sua face.”", cite: "Salmo 11,7",
+    reflection: "Quem carrega uma dívida sabe como ela pesa na consciência de quem é honesto e quer pagar o que deve. Hoje entregamos a São José cada boleto acumulado, cada parcelamento sufocante e cada pendência antiga. Não pedimos atalhos injustos: pedimos caminhos honestos, acordos possíveis e a graça de respirar livre das dívidas em 2027.",
+    prayer: "Glorioso São José, amparo das famílias aflitas, neste sexto dia eu, {{nome}}, coloco diante de vós toda dívida, financiamento ou compromisso pesado que aflige {{familia}}{{intencao}}.\n\nAbri diante de nós caminhos de negociação justa, redução de pesos sufocantes e provisão extraordinária para honrar cada compromisso sem perder a dignidade nem o sono. Cortai pela raiz o ciclo das dívidas na nossa história e devolvei ao nosso lar a liberdade financeira que vem de Deus. Amém.",
+    padreDone: "Sexta chave entregue! Hoje você pediu a libertação das dívidas e dos juros que roubavam a paz do seu lar."
+  },
+  {
+    day: 7, date: "05/01/2027", title: "Chave 7: Selamento da Providência e Gratidão pelo Ano Novo",
+    verse: "“O Senhor é o meu pastor: nada me faltará.”", cite: "Salmo 23,1",
+    reflection: "Chegamos à sétima chave! Você não começou 2027 reclamando nem paralisado pelo medo: você começou rezando, colocando Deus na frente e confiando sua casa a São José. Hoje selamos esta jornada em ação de graças, certos de que o Senhor já está preparando respostas concretas ao longo de janeiro e de todo o ano que nasce.",
+    prayer: "Glorioso São José, pai adotivo de Jesus e provedor fiel das nossas famílias, neste sétimo e último dia eu, {{nome}}, agradeço por terdes caminhado conosco nesta virada e selo sob a vossa bênção a casa e o futuro de {{familia}}{{intencao}}.\n\nPermanecei à frente das nossas contas, do nosso trabalho, da nossa mesa e dos nossos sonhos durante todo o ano de 2027. Quando vier qualquer momento de aperto, lembrai ao nosso coração que não estamos sozinhos. Obrigado pela providência que já está a caminho. São José, rogai por nós! Amém.",
+    padreDone: "Jornada concluída, {{nome}}! As 7 Chaves da Providência estão seladas sobre a sua casa. Que nunca falte o pão, o trabalho e a paz em 2027. Amém!"
+  }
+];
+
+const DORES_ALEGRIAS = [
+  { t: "1ª Dor e Alegria", body: "A dúvida sobre a gravidez de Maria → o Anjo revela que o Menino é obra do Espírito Santo.", tip: "Para quando você não entende uma situação difícil e precisa de luz." },
+  { t: "2ª Dor e Alegria", body: "A pobreza do nascimento de Jesus numa gruta → o canto dos anjos e a adoração dos pastores.", tip: "Para quando falta recurso material, mas Deus faz brotar paz e dignidade." },
+  { t: "3ª Dor e Alegria", body: "O primeiro sofrimento na Circuncisão → a alegria de pronunciar o Santo Nome de Jesus.", tip: "Para consagrar o início de cada mês sob o Nome de Jesus." },
+  { t: "4ª Dor e Alegria", body: "A profecia de Simeão sobre a espada de dor → a certeza de que Jesus é a salvação de muitos.", tip: "Para ter coragem diante de notícias que apertam o coração." },
+  { t: "5ª Dor e Alegria", body: "A fuga apressada para o Egito no meio da noite → a proteção divina em terra estrangeira.", tip: "Para pedir proteção e sustento quando a vida muda de repente." },
+  { t: "6ª Dor e Alegria", body: "O receio no retorno à terra de Israel → a paz silenciosa de morar em Nazaré.", tip: "Para abençoar o teto e a rotina simples da família." },
+  { t: "7ª Dor e Alegria", body: "Três dias de angústia procurando o Menino Jesus → a alegria imensa de encontrá-Lo no Templo.", tip: "Para nunca perder a esperança de reencontrar o que parecia perdido." }
+];
+
+const EMERGENCIAS = [
+  {
+    t: "Antes de Pagar uma Conta Pesada ou Abrir o Aplicativo do Banco",
+    p: "São José, provedor fiel, antes de olhar estes números e honrar este compromisso, eu, {{nome}}, coloco esta quantia sob a bênção de Deus. Que o dinheiro que sai hoje volte multiplicado em trabalho honesto, saúde e paz para {{familia}}. Que nunca nos falte o necessário. Amém."
+  },
+  {
+    t: "Para Abrir uma Porta de Trabalho, Cliente ou Renda",
+    p: "São José Operário, vós que sustentastes Jesus e Maria com o trabalho das vossas mãos, olhai hoje para o esforço de {{nome}} e de {{familia}}. Abri a porta certa, colocai no nosso caminho pessoas justas e fazei frutificar cada trabalho honesto que fizermos hoje. Amém."
+  },
+  {
+    t: "Para Dormir em Paz Sem Angústia por Dinheiro na Madrugada",
+    p: "Senhor Jesus, pelas mãos de São José, eu, {{nome}}, desligo agora a minha mente das contas e dos cálculos desta noite. Durante o meu sono, Vós continuais velando por {{familia}}. Eu descanso em Vós, porque o Senhor é o meu pastor e nada me faltará. Amém."
+  }
+];
+
+const $ = (id) => document.getElementById(id);
+let prefs = {};
+try { prefs = JSON.parse(localStorage.getItem(PREFS_KEY)) || {}; } catch (_) {}
+
+let st = {
+  onboarded: false,
+  completed: [],
+  completedDates: {},
+  beads: {},
+  mural: []
+};
+try {
+  const saved = JSON.parse(localStorage.getItem(STATE_KEY));
+  if (saved && typeof saved === "object") st = Object.assign(st, saved);
+} catch (_) {}
+
+let user = {
+  nome: "",
+  familia: "",
+  intencao: ""
+};
+try {
+  user.nome = localStorage.getItem("sao_jose_nome") || "";
+  user.familia = localStorage.getItem("sao_jose_familia") || "";
+  user.intencao = localStorage.getItem("sao_jose_intencao") || "";
+} catch (_) {}
+
+let fontSize = prefs.fontSize || 18;
+let dawn = Boolean(prefs.dawn);
+let lastTapByKey = {};
+
+function guardTap(key, ms = 320) {
+  const now = performance.now();
+  if (now - (lastTapByKey[key] || 0) < ms) return false;
+  lastTapByKey[key] = now;
+  return true;
+}
+
+function saveState() {
+  try { localStorage.setItem(STATE_KEY, JSON.stringify(st)); } catch (_) {}
+}
+function saveUser() {
+  try {
+    localStorage.setItem("sao_jose_nome", user.nome);
+    localStorage.setItem("sao_jose_familia", user.familia);
+    localStorage.setItem("sao_jose_intencao", user.intencao);
+  } catch (_) {}
+}
+function savePrefs() {
+  try { localStorage.setItem(PREFS_KEY, JSON.stringify({ fontSize, dawn })); } catch (_) {}
+}
+
+function applyFont(sz) {
+  fontSize = Math.max(16, Math.min(26, sz));
+  document.documentElement.style.setProperty("--fs", fontSize + "px");
+  $("btnFontDown").disabled = fontSize <= 16;
+  $("btnFontUp").disabled = fontSize >= 26;
+  savePrefs();
+}
+function applyDark() {
+  document.body.setAttribute("data-dawn", dawn ? "true" : "false");
+  $("btnDark").setAttribute("aria-pressed", dawn ? "true" : "false");
+}
+
+function todayKey() {
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+
+function fill(txt) {
+  const nome = user.nome.trim() || "alma querida";
+  const fam = user.familia.trim() || "toda a minha casa";
+  const intenc = user.intencao.trim()
+    ? ` — de modo especial por esta necessidade que confio às vossas mãos: “${user.intencao.trim()}”`
+    : "";
+  return String(txt)
+    .replace(/\{\{nome\}\}/g, nome)
+    .replace(/\{\{familia\}\}/g, fam)
+    .replace(/\{\{intencao\}\}/g, intenc);
+}
+
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function shareText(day) {
+  if (day >= 7) {
+    return "🍞 Concluí os 7 Dias com São José da Providência! Que nunca falte o pão na mesa, o trabalho honesto e a paz em nenhuma casa neste ano de 2027.\n\nSão José, providenciai e abri as portas do nosso lar! Amém! 🙏✨";
+  }
+  return `🗝️ Hoje concluí o Dia ${day} das 7 Chaves com São José da Providência, entregando as contas, o trabalho e o sustento da minha casa para 2027.\n\nSão José, providenciai e abri as portas do nosso lar! Amém! 🙏✨`;
+}
+
+function updateHeader() {
+  const n = st.completed.length;
+  $("topCounter").textContent = n > 0 ? `🗝️ ${n} de 7 Chaves · 30/12 a 05/01` : `7 Chaves para 2027 (30/12 a 05/01)`;
+}
+
+function getRoute() {
+  const h = (location.hash || "#/inicio").replace(/^#\/?/, "");
+  return h || "inicio";
+}
+
+function setNavActive(route) {
+  const base = route.startsWith("dia/") ? "inicio" : route;
+  document.querySelectorAll(".nav-btn").forEach((b) => {
+    b.classList.toggle("active", b.dataset.route === base);
+  });
+}
+
+function renderOnboarding() {
+  return `
+    <section class="card">
+      <div class="kicker">Boas-Vindas do Padre Gabriel</div>
+      <h1>Bem-vindo(a) aos 7 Dias com São José da Providência!</h1>
+      <p class="muted">Antes de abrir a Chave 1 (30/12), confirme o seu nome, os nomes da sua casa e a conta, dívida ou porta de trabalho que deseja colocar nas mãos de São José. Eles entram automaticamente em todas as 7 orações.</p>
+      <form id="fOnb">
+        <div class="field">
+          <label for="oNome">Seu nome</label>
+          <input id="oNome" type="text" maxlength="50" placeholder="Ex.: Maria Lúcia" value="${esc(user.nome)}" required>
+        </div>
+        <div class="field">
+          <label for="oFam">Nomes da sua família ou casa (opcional)</label>
+          <input id="oFam" type="text" maxlength="140" placeholder="Ex.: meu esposo José, meus filhos Marcos e Ana" value="${esc(user.familia)}">
+        </div>
+        <div class="field">
+          <label for="oInt">Conta, dívida ou porta de trabalho para entregar (opcional)</label>
+          <input id="oInt" type="text" maxlength="200" placeholder="Ex.: contas de janeiro, quitar dívida antiga, emprego do meu filho..." value="${esc(user.intencao)}">
+        </div>
+        <button type="submit" class="btn btn-gold">Personalizar meus 7 Dias com São José →</button>
+      </form>
+    </section>
+  `;
+}
+
+function renderHome() {
+  const doneCount = st.completed.length;
+  const pct = Math.round((doneCount / 7) * 100);
+  const nextDay = DAYS.find((d) => !st.completed.includes(d.day))?.day || 7;
+  const prayedToday = Object.values(st.completedDates || {}).includes(todayKey());
+  let streakMsg = "Separe poucos minutos hoje para entregar sua chave diária a São José.";
+  if (doneCount === 0) streakMsg = "Conclua a Chave 1 (30/12) para iniciar sua caminhada com São José.";
+  else if (doneCount >= 7) streakMsg = "Jornada completa! Continue revisitando o Mural e as Orações de Emergência sempre que precisar.";
+  else if (prayedToday) streakMsg = "Chave de hoje entregue a São José. Siga em paz até o próximo dia.";
+
+  const sub = doneCount >= 7
+    ? "Você concluiu as 7 Chaves! Que a providência de São José acompanhe a sua casa em todo o ano de 2027."
+    : "Gire uma Chave da Providência por dia com São José até o dia 5 de janeiro.";
+
+  const daysHtml = DAYS.map((d) => {
+    const isDone = st.completed.includes(d.day);
+    const isCur = !isDone && d.day === nextDay;
+    return `
+      <button type="button" class="day-btn ${isDone ? "on" : ""} ${isCur ? "cur" : ""}" data-day="${d.day}">
+        <span class="day-n">${isDone ? "✓" : d.day}</span>
+        <span class="day-t">
+          <b>${esc(d.title)}</b>
+          <small>${d.date} · ${isDone ? "Chave concluída" : (isCur ? "Próxima chave — toque para abrir" : "Toque para abrir")}</small>
+        </span>
+      </button>
+    `;
+  }).join("");
+
+  const sealsHtml = SEALS.map((s) => {
+    const unlocked = doneCount >= s.need;
+    return `
+      <div class="seal ${unlocked ? "on" : ""}">
+        <div class="seal-i">${unlocked ? s.icon : "🔒"}</div>
+        <div class="seal-n">${esc(s.name)}</div>
+        <div class="seal-d">${esc(unlocked ? s.desc : s.locked)}</div>
+      </div>
+    `;
+  }).join("");
+
+  return `
+    <section class="card">
+      <div class="kicker">Jornada da Virada · 30/12 a 05/01</div>
+      <h1>${esc(fill("Paz e provisão, {{nome}}!"))}</h1>
+      <p class="muted">${esc(sub)}</p>
+      <div class="prog">
+        <div class="prog-top"><span>Progresso das 7 Chaves</span><span>${doneCount} de 7 (${pct}%)</span></div>
+        <div class="prog-bar"><span style="width:${pct}%"></span></div>
+      </div>
+    </section>
+
+    <section class="streak">
+      <div class="streak-i">🕯️</div>
+      <div>
+        <b>Fidelidade de Nazaré</b>
+        <p>${esc(streakMsg)}</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>A Trilha das 7 Chaves da Providência</h2>
+      <p class="muted small">De 30/12 a 05/01, cada dia rezado acende uma chave de bênção sobre o seu sustento. Toque no dia para abrir.</p>
+      <div class="days">${daysHtml}</div>
+    </section>
+
+    <section class="card">
+      <h2>Seus 4 Selos da Providência</h2>
+      <div class="seals">${sealsHtml}</div>
+    </section>
+    <p class="footer-note">Conteúdo devocional e espiritual 100% digital · Padre Gabriel</p>
+  `;
+}
+
+function renderDay(num) {
+  const d = DAYS.find((x) => x.day === num) || DAYS[0];
+  const isDone = st.completed.includes(d.day);
+  const beads = Array.isArray(st.beads[d.day]) ? st.beads[d.day] : [false, false, false];
+  const beadsHtml = [0, 1, 2].map((i) => `
+    <button type="button" class="conta ${beads[i] ? "on" : ""}" data-bead="${i}" aria-pressed="${beads[i] ? "true" : "false"}">
+      <span class="conta-n">${beads[i] ? "✓" : i + 1}</span>
+      <span>“${esc(CLAMOR)}”</span>
+    </button>
+  `).join("");
+
+  const wppUrl = "https://wa.me/?text=" + encodeURIComponent(shareText(d.day));
+  const nextBtn = d.day < 7
+    ? `<button type="button" class="btn btn-cedar" data-go="dia/${d.day + 1}">Ir para o Dia ${d.day + 1} →</button>`
+    : `<button type="button" class="btn btn-cedar" data-go="inicio">Voltar para a Trilha</button>`;
+
+  return `
+    <button type="button" class="btn btn-ghost btn-sm" data-go="inicio">← Voltar à Trilha</button>
+    <section class="card">
+      <div class="kicker">Dia ${d.day} de 7 · ${d.date}</div>
+      <h1>${esc(d.title)}</h1>
+      <blockquote class="verse">${esc(d.verse)}<cite>${esc(d.cite)}</cite></blockquote>
+      <div class="priest">
+        <img src="${PADRE_PHOTO}" alt="Padre Gabriel">
+        <div>
+          <h3>Reflexão do Padre Gabriel</h3>
+          <p>${esc(d.reflection)}</p>
+        </div>
+      </div>
+      <div class="prayer">
+        <div class="prayer-h">Oração Personalizada do Dia ${d.day}</div>
+        <p>${esc(fill(d.prayer))}</p>
+      </div>
+      <h3>Clamor a São José (toque nas 3 contas)</h3>
+      <div class="contas">${beadsHtml}</div>
+      ${isDone ? `
+        <div class="done-box" id="doneBox">
+          <b>✓ Dia ${d.day} concluído com São José!</b>
+          <p>${esc(fill(d.padreDone))}</p>
+          <div class="row">
+            <a class="btn btn-olive" href="${wppUrl}" target="_blank" rel="noopener">Compartilhar “Amém” no WhatsApp</a>
+            ${nextBtn}
+          </div>
+        </div>
+      ` : `
+        <button type="button" class="btn btn-gold" id="btnCompleteDay" data-day="${d.day}">Concluir o Dia ${d.day} e Firmar esta Chave ✓</button>
+      `}
+    </section>
+  `;
+}
+
+function renderGuia() {
+  const doresHtml = DORES_ALEGRIAS.map((x) => `
+    <details class="acc">
+      <summary><span>${esc(x.t)}</span><span class="chev">▾</span></summary>
+      <div class="acc-b">
+        <p><strong>${esc(x.body)}</strong></p>
+        <p class="muted small"><em>${esc(x.tip)}</em></p>
+      </div>
+    </details>
+  `).join("");
+
+  const sosHtml = EMERGENCIAS.map((e, i) => `
+    <details class="acc">
+      <summary><span>${esc(e.t)}</span><span class="chev">▾</span></summary>
+      <div class="acc-b">
+        <p>${esc(fill(e.p))}</p>
+        <button type="button" class="btn btn-ghost btn-sm" data-copy-sos="${i}">Copiar esta oração</button>
+        <div class="toast" id="sosToast${i}" style="display:none">✓ Oração copiada!</div>
+      </div>
+    </details>
+  `).join("");
+
+  return `
+    <section class="card">
+      <div class="kicker">Devoção Tradicional</div>
+      <h2>As 7 Dores e 7 Alegrias de São José</h2>
+      <p class="muted small">Toque em cada cartão para abrir e meditar no celular.</p>
+      <div class="acc-list">${doresHtml}</div>
+    </section>
+    <section class="card">
+      <div class="kicker">Socorro Imediato</div>
+      <h2>3 Orações de Emergência Financeira</h2>
+      <p class="muted small">Personalizadas com o seu nome e o da sua casa para os momentos de aperto.</p>
+      <div class="acc-list">${sosHtml}</div>
+    </section>
+  `;
+}
+
+function renderMural() {
+  const items = Array.isArray(st.mural) ? st.mural : [];
+  const provCount = items.filter((x) => x.status === "providenciado").length;
+  const listHtml = items.length ? items.map((it) => `
+    <li class="mural-item ${it.status === "providenciado" ? "prov" : ""}">
+      <div class="mural-txt">${esc(it.text)}</div>
+      <div class="mural-actions">
+        <button type="button" class="status-btn" data-toggle-mural="${it.id}">
+          ${it.status === "providenciado" ? "✅ Providenciado" : "🗝️ Em Oração"}
+        </button>
+        <button type="button" class="del-btn" data-del-mural="${it.id}" aria-label="Remover item">✕</button>
+      </div>
+    </li>
+  `).join("") : `<p class="muted small center">Nenhum pedido anotado ainda. Escreva acima a primeira conta ou porta que deseja entregar a São José.</p>`;
+
+  return `
+    <section class="card">
+      <div class="kicker">Registro de Fé e Gratidão</div>
+      <h1>Mural do Pão de Cada Dia</h1>
+      <p class="muted small">Anote aqui cada conta, porta de trabalho ou necessidade que você entregou a São José. Quando a resposta chegar, marque como “Providenciado” para nunca esquecer do cuidado de Deus.</p>
+      <form id="fMural" class="add">
+        <input id="iMural" type="text" maxlength="160" placeholder="Ex.: Conta de luz de janeiro, entrevista de trabalho, acordo do cartão..." required>
+        <button type="submit" class="btn btn-gold">Entregar a São José +</button>
+      </form>
+      <p class="small muted">Total: <strong>${items.length}</strong> · Providenciados: <strong>${provCount}</strong></p>
+      <ul class="mural-list">${listHtml}</ul>
+    </section>
+  `;
+}
+
+function renderNomes() {
+  return `
+    <section class="card">
+      <div class="kicker">Personalização das Orações</div>
+      <h1>Meus Nomes e Intenção</h1>
+      <p class="muted small">Tudo o que você salvar aqui atualiza automaticamente as 7 Chaves, as Orações de Emergência e também a Carteira Abençoada.</p>
+      <form id="fNomes">
+        <div class="field">
+          <label for="nNome">Seu nome</label>
+          <input id="nNome" type="text" maxlength="50" placeholder="Ex.: Maria Lúcia" value="${esc(user.nome)}" required>
+        </div>
+        <div class="field">
+          <label for="nFam">Nomes da sua família ou casa (opcional)</label>
+          <input id="nFam" type="text" maxlength="140" placeholder="Ex.: meu esposo José, meus filhos Marcos e Ana" value="${esc(user.familia)}">
+        </div>
+        <div class="field">
+          <label for="nInt">Conta, dívida ou porta de trabalho para entregar (opcional)</label>
+          <input id="nInt" type="text" maxlength="200" placeholder="Ex.: contas de janeiro, quitar dívida antiga, emprego do meu filho..." value="${esc(user.intencao)}">
+        </div>
+        <button type="submit" class="btn btn-gold">Salvar meus nomes ✓</button>
+        <div class="toast" id="nomesToast" style="display:none">✓ Nomes salvos e aplicados nas orações!</div>
+      </form>
+    </section>
+  `;
+}
+
+function render() {
+  updateHeader();
+  const root = $("appRoot");
+  if (!st.onboarded) {
+    setNavActive("inicio");
+    root.innerHTML = renderOnboarding();
+    $("fOnb").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!guardTap("onb")) return;
+      user.nome = $("oNome").value.trim();
+      user.familia = $("oFam").value.trim();
+      user.intencao = $("oInt").value.trim();
+      st.onboarded = true;
+      saveUser();
+      saveState();
+      location.hash = "#/inicio";
+      render();
+      window.scrollTo(0, 0);
+    });
+    return;
+  }
+
+  const route = getRoute();
+  setNavActive(route);
+
+  if (route.startsWith("dia/")) {
+    const num = Math.max(1, Math.min(7, parseInt(route.split("/")[1], 10) || 1));
+    root.innerHTML = renderDay(num);
+    root.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => { location.hash = "#/" + b.dataset.go; }));
+    root.querySelectorAll("[data-bead]").forEach((b) => b.addEventListener("click", () => {
+      if (!guardTap("bead_" + b.dataset.bead, 240)) return;
+      const idx = parseInt(b.dataset.bead, 10);
+      if (!Array.isArray(st.beads[num])) st.beads[num] = [false, false, false];
+      st.beads[num][idx] = !st.beads[num][idx];
+      saveState();
+      render();
+    }));
+    const btnDone = $("btnCompleteDay");
+    if (btnDone) {
+      btnDone.addEventListener("click", () => {
+        if (!guardTap("done_" + num, 450)) return;
+        if (!st.completed.includes(num)) {
+          st.completed.push(num);
+          st.completed.sort((a, b) => a - b);
+          st.completedDates[num] = todayKey();
+          saveState();
+        }
+        render();
+      });
+    }
+  } else if (route === "guia") {
+    root.innerHTML = renderGuia();
+    root.querySelectorAll("[data-copy-sos]").forEach((b) => b.addEventListener("click", async () => {
+      const i = parseInt(b.dataset.copySos, 10);
+      const txt = fill(EMERGENCIAS[i].p);
+      try { await navigator.clipboard.writeText(txt); } catch (_) {}
+      const t = $("sosToast" + i);
+      if (t) t.style.display = "block";
+    }));
+  } else if (route === "mural") {
+    root.innerHTML = renderMural();
+    $("fMural").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!guardTap("mural_add", 300)) return;
+      const val = $("iMural").value.trim();
+      if (!val) return;
+      st.mural.unshift({ id: String(Date.now()) + Math.random().toString(16).slice(2, 6), text: val, status: "oracao" });
+      saveState();
+      render();
+    });
+    root.querySelectorAll("[data-toggle-mural]").forEach((b) => b.addEventListener("click", () => {
+      if (!guardTap("mural_tog_" + b.dataset.toggleMural, 260)) return;
+      const it = st.mural.find((x) => x.id === b.dataset.toggleMural);
+      if (it) {
+        it.status = it.status === "providenciado" ? "oracao" : "providenciado";
+        saveState();
+        render();
+      }
+    }));
+    root.querySelectorAll("[data-del-mural]").forEach((b) => b.addEventListener("click", () => {
+      if (!guardTap("mural_del_" + b.dataset.delMural, 260)) return;
+      st.mural = st.mural.filter((x) => x.id !== b.dataset.delMural);
+      saveState();
+      render();
+    }));
+  } else if (route === "nomes") {
+    root.innerHTML = renderNomes();
+    $("fNomes").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!guardTap("nomes_save", 300)) return;
+      user.nome = $("nNome").value.trim();
+      user.familia = $("nFam").value.trim();
+      user.intencao = $("nInt").value.trim();
+      saveUser();
+      const t = $("nomesToast");
+      if (t) t.style.display = "block";
+    });
+  } else {
+    root.innerHTML = renderHome();
+    root.querySelectorAll("[data-day]").forEach((b) => b.addEventListener("click", () => {
+      location.hash = "#/dia/" + b.dataset.day;
+    }));
+  }
+}
+
+document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => {
+  if (!st.onboarded) { st.onboarded = true; saveState(); }
+  location.hash = "#/" + b.dataset.route;
+}));
+window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
+$("btnFontUp").addEventListener("click", () => applyFont(fontSize + 2));
+$("btnFontDown").addEventListener("click", () => applyFont(fontSize - 2));
+$("btnDark").addEventListener("click", () => { dawn = !dawn; applyDark(); savePrefs(); });
+
+applyFont(fontSize);
+applyDark();
+render();
+</script>
+</body>
+</html>
